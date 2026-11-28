@@ -15,7 +15,7 @@
   "scripts": {
     "build": "yarn workspace @ki-cl/design run build",
     "check:search": "tsx --tsconfig Design/tsconfig.json Design/scripts/check-search.ts",
-    "development": "yarn workspace @ki-cl/design run dev",
+    "development": "yarn workspace @ki-cl/design run build --watch & tsx Server/index.ts",
     "production": "yarn build && NODE_ENV=production tsx Server/index.ts",
     "start": "yarn run development",
     "typecheck": "yarn workspace @ki-cl/design run typecheck",

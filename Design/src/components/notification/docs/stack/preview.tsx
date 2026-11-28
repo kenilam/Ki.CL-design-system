@@ -50,27 +50,35 @@ const Preview: React.FC<Props> = ({ side, variant }) => {
   return (
     <>
       <Button
-        onClick={() => setMessages(MESSAGES)}
+        onClick={() => {
+          return setMessages(MESSAGES);
+        }}
         popoverTarget='notification-stack'
       >
         Show
       </Button>
       <NotificationGroup id='notification-stack' side={side}>
-        {messages.map(({ avatar, id, level, message, title, to }) => (
-          <Notification
-            avatar={avatar}
-            key={id}
-            onClear={() => {
-              setMessages((shown) => shown.filter((other) => other.id !== id));
-            }}
-            level={level}
-            title={title}
-            to={to}
-            variant={variant}
-          >
-            {message}
-          </Notification>
-        ))}
+        {messages.map(({ avatar, id, level, message, title, to }) => {
+          return (
+            <Notification
+              avatar={avatar}
+              key={id}
+              onClear={() => {
+                setMessages((shown) => {
+                  return shown.filter((other) => {
+                    return other.id !== id;
+                  });
+                });
+              }}
+              level={level}
+              title={title}
+              to={to}
+              variant={variant}
+            >
+              {message}
+            </Notification>
+          );
+        })}
       </NotificationGroup>
     </>
   );

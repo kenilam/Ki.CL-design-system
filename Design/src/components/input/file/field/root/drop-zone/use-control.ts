@@ -34,9 +34,15 @@ const useControl = ({ ref, ...rest }: Props) => {
     ),
     multiple: field.multiple,
     onChange: field.change,
-    onDragEnter: () => field.setDragging(true),
-    onDragLeave: () => field.setDragging(false),
-    onDrop: () => field.setDragging(false),
+    onDragEnter: () => {
+      return field.setDragging(true);
+    },
+    onDragLeave: () => {
+      return field.setDragging(false);
+    },
+    onDrop: () => {
+      return field.setDragging(false);
+    },
     ref: mergeRefs(field.node, ref),
     title: rest.title ?? '',
     type: 'file',

@@ -15,7 +15,9 @@ type Props = {
 
 const Deck: React.FunctionComponent<Props> = ({ name }) => {
   const { names } = useVariables();
-  const layers = names.filter((layer) => layer !== APEX && layer !== NADIR);
+  const layers = names.filter((layer) => {
+    return layer !== APEX && layer !== NADIR;
+  });
   const step = 100 / (layers.length + 3);
 
   return (

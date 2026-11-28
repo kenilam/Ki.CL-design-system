@@ -23,8 +23,12 @@ const useFiles = (
     const kept = new DataTransfer();
 
     files
-      .filter((_, at) => at !== index)
-      .forEach((file) => kept.items.add(file));
+      .filter((_, at) => {
+        return at !== index;
+      })
+      .forEach((file) => {
+        return kept.items.add(file);
+      });
 
     element.files = kept.files;
     element.dispatchEvent(new Event('change', { bubbles: true }));

@@ -66,7 +66,9 @@ const File: React.FunctionComponent<Props> = ({ id }) => {
       </span>
       <Button
         aria-label={t('action_remove_file', { name: file.name })}
-        onClick={() => remove(index)}
+        onClick={() => {
+          return remove(index);
+        }}
         size='small'
         type='button'
         variant='tertiary'

@@ -1,4 +1,7 @@
 .kicl--components--notification {
+  // The card slides in and out whole: the slide's clip reveal would cut its border, corners and shadow.
+  --kicl--components--animation--clip: none;
+
   align-items: center;
   box-shadow: 0 #{$shadow-distant-overlay} #{$shadow-distant-overlay * 2.5}
     #{rgba($shadow-color, $shadow-alpha-overlay)};

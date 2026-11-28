@@ -8,10 +8,7 @@ dotenv.config({ path: appRoot.resolve('.env') });
 
 const PORT = Number(process.env.PORT) || 3200;
 const DIST = appRoot.resolve('Design/dist');
-/*
- * No CORS: browsers never call this server. Cloud Run only accepts internal
- * traffic, and the host proxies /design to it same-origin.
- */
+// No CORS: browsers never call this server. Cloud Run only accepts internal traffic, and the host proxies to it same-origin.
 
 const app = express();
 
@@ -20,12 +17,12 @@ app.get('/health', (_request, response) => {
 });
 
 // Module Federation hosts look for @mf-types.zip by default.
-app.get('/design/@mf-types.zip', (_request, response) => {
+app.get('/client/@mf-types.zip', (_request, response) => {
   response.sendFile(`${DIST}/types.zip`);
 });
 
 app.use(
-  '/design',
+  '/client',
   precompressed(DIST),
   express.static(DIST, {
     setHeaders(response, path) {
@@ -43,6 +40,6 @@ app.use(
 
 app.listen(PORT, () => {
   console.log(
-    `Design system on http://localhost:${PORT}/design/remoteEntry.js`
+    `Design system on http://localhost:${PORT}/client/remoteEntry.js`
   );
 });

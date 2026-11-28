@@ -11,7 +11,12 @@ const Preview: React.FC<Props> = ({ level, side, variant }) => {
 
   return (
     <>
-      <Button onClick={() => setShown(true)} popoverTarget='notification-basic'>
+      <Button
+        onClick={() => {
+          return setShown(true);
+        }}
+        popoverTarget='notification-basic'
+      >
         Show
       </Button>
       <NotificationGroup id='notification-basic' side={side}>
@@ -19,7 +24,9 @@ const Preview: React.FC<Props> = ({ level, side, variant }) => {
           <Notification
             avatar={<Tb.TbAlertCircleFilled aria-hidden />}
             level={level}
-            onClear={() => setShown(false)}
+            onClear={() => {
+              return setShown(false);
+            }}
             title='Interstellar'
             variant={variant}
           >

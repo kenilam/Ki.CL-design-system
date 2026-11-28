@@ -6,14 +6,14 @@ The components, styles, icons and widgets that [Ki.CL](https://github.com/kenila
 
 ```bash
 cp .env.template .env   # NODE_ENV, PORT (3200 by default)
-make start              # install, serve the remote with Vite
+make start              # install, build the remote on every change and serve it
 ```
 
-The remote is at `http://localhost:3200/design/remoteEntry.js`, and its types are at `/design/types.zip`.
+The remote is at `http://localhost:3200/client/remoteEntry.js`, and its types are at `/client/types.zip`. Vite's dev server writes root-absolute imports whatever its base, so the host always loads the built remote; after a change the build reruns and a page reload shows it.
 
 | Command | What it does |
 | --- | --- |
-| `make run` | Serve the remote and its types with Vite, with hot updates in the host |
+| `make run` | Build the remote on every change, and serve it and its types |
 | `make build` | Build `Design/dist` only |
 | `make lint` | oxlint and stylelint |
 | `make typecheck` | `tsc --noEmit` on `Design` |
@@ -49,4 +49,4 @@ All the CSS goes out as one stylesheet (`bundleAllCSS`). It loads with whichever
 
 ## Hosting
 
-It's set up the same way as Ki.CL-api. The `Dockerfile` builds the remote into the image, and `Server/index.ts` serves it on Cloud Run under `/design`. The service only accepts internal traffic and only the host's service account may call it, so it has no CORS: browsers always load it through the host's same-origin `/design` proxy. `remoteEntry.js` is served `no-cache` and the hashed assets as immutable.
+It's set up the same way as Ki.CL-api. The `Dockerfile` builds the remote into the image, and `Server/index.ts` serves it on Cloud Run at its own `/client`. The service only accepts internal traffic and only the host's service account may call it, so it has no CORS: browsers always load it through the host's same-origin proxy, which strips the host's own prefix. `remoteEntry.js` is served `no-cache` and the hashed assets as immutable.

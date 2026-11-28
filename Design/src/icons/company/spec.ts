@@ -10,7 +10,7 @@ export type Name =
 /** Only what both an `img` and the SVG wrapper take. It's `1em`, so a `kicl-font-size-*` class sizes it. */
 export type Props = Pick<
   React.HTMLAttributes<HTMLElement>,
-  'className' | 'id' | 'title'
+  'aria-hidden' | 'className' | 'id' | 'title'
 > &
   Pick<React.ImgHTMLAttributes<HTMLImageElement>, 'alt'> & {
     src?: Name;

@@ -44,7 +44,9 @@ const rgbOf = ({ c, h, l }: Channels) => {
 };
 
 const fits = (channels: Channels) => {
-  return rgbOf(channels).every((value) => value >= -1e-4 && value <= 1 + 1e-4);
+  return rgbOf(channels).every((value) => {
+    return value >= -1e-4 && value <= 1 + 1e-4;
+  });
 };
 
 // A color outside sRGB keeps its lightness and hue and loses chroma until it fits.

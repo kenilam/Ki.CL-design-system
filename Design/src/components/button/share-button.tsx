@@ -45,9 +45,9 @@ const ShareButton = React.forwardRef<HTMLButtonElement, ShareButtonProps>(
         return void copy(url);
       }
 
-      navigator
-        .share({ title: title ?? document.title, url })
-        .catch(() => undefined);
+      navigator.share({ title: title ?? document.title, url }).catch(() => {
+        return undefined;
+      });
     };
 
     return showLabel ? (

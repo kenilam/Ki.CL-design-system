@@ -39,7 +39,9 @@ const useInterest = (trigger: HTMLElement | null) => {
       }, delay);
     };
 
-    const held = () => pinned || trigger.matches(':focus-within');
+    const held = () => {
+      return pinned || trigger.matches(':focus-within');
+    };
 
     const enter = (event: PointerEvent) => {
       if (event.pointerType !== 'touch') {

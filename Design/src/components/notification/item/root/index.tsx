@@ -40,18 +40,23 @@ const Root: React.FunctionComponent<Props> = ({
 }) => {
   const { onClear, shown } = useNotification();
 
+  const clear = (event: React.TransitionEvent<HTMLElement>) => {
+    if (
+      shown ||
+      event.target !== event.currentTarget ||
+      event.nativeEvent.propertyName !== 'opacity'
+    ) {
+      return;
+    }
+
+    onClear?.();
+  };
+
   return (
     <Animation
       in={shown}
-      onTransitionEnd={(event: React.TransitionEvent<HTMLElement>) => {
-        if (
-          !shown &&
-          event.target === event.currentTarget &&
-          event.propertyName === 'opacity'
-        ) {
-          onClear?.();
-        }
-      }}
+      onTransitionCancel={clear}
+      onTransitionEnd={clear}
       property='slide-from-right'
     >
       <Card

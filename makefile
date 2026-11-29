@@ -35,3 +35,10 @@ typecheck:
 	@echo ⌛ type checking...
 	yarn run typecheck
 	@echo done
+
+# This repo's English, sent to I18N_URL in .env the way each deploy's Words step sends it. A release later, words.prune also removes the keys the files no longer have.
+words:
+	@node --env-file-if-exists=.env scripts/words.mjs Design/src/locales
+
+words.prune:
+	@node --env-file-if-exists=.env scripts/words.mjs Design/src/locales prune

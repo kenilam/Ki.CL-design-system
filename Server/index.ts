@@ -17,11 +17,6 @@ app.get('/health', (_request, response) => {
   response.status(200).json({ status: 'ok' });
 });
 
-// Module Federation hosts look for @mf-types.zip by default.
-app.get('/client/@mf-types.zip', (_request, response) => {
-  response.sendFile(`${DIST}/types.zip`);
-});
-
 app.use(
   '/client',
   precompressed(DIST),

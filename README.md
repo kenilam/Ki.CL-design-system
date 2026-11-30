@@ -9,7 +9,7 @@ cp .env.template .env   # NODE_ENV, PORT, KICL_CLIENT_KEY, KICL_I18N_URL
 make start              # install, build the remote on every change and serve it
 ```
 
-The remote is at `http://localhost:3200/client/remoteEntry.js`, and its types are at `/client/types.zip`. Vite's dev server writes root-absolute imports whatever its base, so the host always loads the built remote; after a change the build reruns and a page reload shows it.
+The remote is at `http://localhost:3200/client/remoteEntry.js`, and its types are at `/client/@mf-types.zip`. Vite's dev server writes root-absolute imports whatever its base, so the host always loads the built remote; after a change the build reruns and a page reload shows it.
 
 | Command | What it does |
 | --- | --- |

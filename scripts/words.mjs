@@ -37,12 +37,14 @@ async function deployed() {
 }
 
 async function service() {
-  if (process.env.I18N_URL) {
-    return process.env.I18N_URL;
+  if (process.env.KICL_I18N_URL) {
+    return process.env.KICL_I18N_URL;
   }
 
   if (!process.env.BUCKET) {
-    throw new Error('Set I18N_URL in .env to the local Ki.CL-i18n service.');
+    throw new Error(
+      'Set KICL_I18N_URL in .env to the local Ki.CL-i18n service.'
+    );
   }
 
   return deployed();

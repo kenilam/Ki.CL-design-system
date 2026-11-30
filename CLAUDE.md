@@ -5,7 +5,7 @@ Ki.CL's design system, built as the Module Federation remote `design`. See READM
 ## Layout
 
 - `Design/` is the federated package (`@ki-cl/design`). Source lives in `Design/src`, the Vite config in `Design/vite.config.ts`, and the cascade layers in `Design/scripts/get-style-layer.ts`.
-- `Server/` is the Express server that serves `Design/dist` at its own `/client`; Ki.CL strips its own prefix before forwarding, so nothing here knows where the host places it. It has no CORS: the service is internal-only and the host proxies it same-origin.
+- `Server/` is the Express server that serves `Design/dist` at its own `/client`; Ki.CL strips its own prefix before forwarding, so nothing here knows where the host places it. Its first middleware refuses any request without an `x-client-key` header that matches `KICL_CLIENT_KEY`, which every proxy in front of it adds. It has no CORS: the host proxies it same-origin.
 - Imports inside `Design/src` that leave the folder use the `design/*` alias (`design/components`, `design/locales/use-copy`); same-folder imports stay `./`. The alias is the remote's own name on purpose: the generated types keep import paths as written, and every host already maps `design/*` to `@mf-types/design/*`, with a fallback to `compiled-types/src/*` for paths that are not an exposed module. Any other alias would resolve to nothing in the host.
 
 ## Rules

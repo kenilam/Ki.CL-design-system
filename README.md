@@ -5,7 +5,7 @@ The components, styles, icons and widgets that [Ki.CL](https://github.com/kenila
 ## Run it
 
 ```bash
-cp .env.template .env   # NODE_ENV, PORT, KICL_CLIENT_KEY, I18N_URL
+cp .env.template .env   # NODE_ENV, PORT, KICL_CLIENT_KEY, KICL_I18N_URL
 make start              # install, build the remote on every change and serve it
 ```
 
@@ -17,7 +17,7 @@ The remote is at `http://localhost:3200/client/remoteEntry.js`, and its types ar
 | `make build` | Build `Design/dist` only |
 | `make lint` | oxlint and stylelint |
 | `make typecheck` | `tsc --noEmit` on `Design` |
-| `make words` | Send this repo's English to the local Ki.CL-i18n at `I18N_URL`, as each deploy does; `make words.prune` removes dead keys a release later |
+| `make words` | Send this repo's English to the local Ki.CL-i18n at `KICL_I18N_URL`, as each deploy does; `make words.prune` removes dead keys a release later |
 
 ## What it exposes
 
@@ -56,4 +56,4 @@ It's set up the same way as Ki.CL-api. The `Dockerfile` builds the remote into t
 
 A merge into `develop` runs `cloudbuild.yaml` on the `ki-cl-design-develop` trigger, which deploys `ki-cl-design-dev`. The Release workflow fast-forwards `main` to `develop`, and `ki-cl-design-main` deploys `ki-cl-design`. Each build then sends its English (`Words`) and deploys.
 
-The `Words` step runs `scripts/words.mjs`, which sends `Design/src/locales` to Ki.CL-i18n before the deploy. Dev's Ki.CL-i18n translates what's new at once, and production's copies dev's translations, so a change reaches dev first. A failed send doesn't stop the deploy, and the nightly run fills in what's missing. Locally, `make words` sends the same files to `I18N_URL` in `.env`, and `make words.prune` removes keys a release after the code stops reading them.
+The `Words` step runs `scripts/words.mjs`, which sends `Design/src/locales` to Ki.CL-i18n before the deploy. Dev's Ki.CL-i18n translates what's new at once, and production's copies dev's translations, so a change reaches dev first. A failed send doesn't stop the deploy, and the nightly run fills in what's missing. Locally, `make words` sends the same files to `KICL_I18N_URL` in `.env`, and `make words.prune` removes keys a release after the code stops reading them.

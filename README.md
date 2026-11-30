@@ -50,10 +50,10 @@ All the CSS goes out as one stylesheet (`bundleAllCSS`). It loads with whichever
 
 ## Hosting
 
-It's set up the same way as Ki.CL-api. The `Dockerfile` builds the remote into the image, and `Server/index.ts` serves it on Cloud Run at its own `/client`. The server refuses any request without an `x-client-key` header that matches `KICL_CLIENT_KEY`. Every proxy in front of it adds the header, so a browser never sees the key. The service also only accepts internal traffic and only the host's service account may call it, so it has no CORS: browsers always load it through the host's same-origin proxy, which strips the host's own prefix. `remoteEntry.js` is served `no-cache` and the hashed assets as immutable.
+It's set up the same way as Ki.CL-api. The `Dockerfile` builds the remote into the image, and `Server/index.ts` serves it on Cloud Run at its own `/client`. The server refuses any request without an `x-client-key` header that matches `KICL_CLIENT_KEY`. Every proxy in front of it adds the header, so a browser never sees the key. It has no CORS: browsers always load it through the host's same-origin proxy, which strips the host's own prefix. `remoteEntry.js` is served `no-cache` and the hashed assets as immutable.
 
 ## Release
 
-A merge into `develop` runs `cloudbuild.yaml` on the `ki-cl-design-develop` trigger, which deploys `ki-cl-design-dev`. The Release workflow fast-forwards `main` to `develop`, and `ki-cl-design-main` deploys `ki-cl-design`. Each build stops if the service lets anyone invoke it (`Private`), then sends its English (`Words`) and deploys.
+A merge into `develop` runs `cloudbuild.yaml` on the `ki-cl-design-develop` trigger, which deploys `ki-cl-design-dev`. The Release workflow fast-forwards `main` to `develop`, and `ki-cl-design-main` deploys `ki-cl-design`. Each build then sends its English (`Words`) and deploys.
 
 The `Words` step runs `scripts/words.mjs`, which sends `Design/src/locales` to Ki.CL-i18n before the deploy. Dev's Ki.CL-i18n translates what's new at once, and production's copies dev's translations, so a change reaches dev first. A failed send doesn't stop the deploy, and the nightly run fills in what's missing. Locally, `make words` sends the same files to `I18N_URL` in `.env`, and `make words.prune` removes keys a release after the code stops reading them.

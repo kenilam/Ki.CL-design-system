@@ -1,16 +1,17 @@
+import * as environment from './environment';
+
 import appRoot from 'app-root-path';
-import * as dotenv from 'dotenv';
 import express from 'express';
 
+import * as clientKey from './client-key';
 import { precompressed } from './precompressed';
 
-dotenv.config({ path: appRoot.resolve('.env') });
-
-const PORT = Number(process.env.PORT) || 3200;
 const DIST = appRoot.resolve('Design/dist');
-// No CORS: browsers never call this server. Cloud Run only accepts internal traffic, and the host proxies to it same-origin.
+// No CORS: browsers never call this server. The host proxies to it same-origin.
 
 const app = express();
+
+app.use(clientKey.check(environment.KICL_CLIENT_KEY));
 
 app.get('/health', (_request, response) => {
   response.status(200).json({ status: 'ok' });
@@ -38,8 +39,8 @@ app.use(
   })
 );
 
-app.listen(PORT, () => {
+app.listen(environment.PORT, () => {
   console.log(
-    `Design system on http://localhost:${PORT}/client/remoteEntry.js`
+    `Design system on http://localhost:${environment.PORT}/client/remoteEntry.js`
   );
 });

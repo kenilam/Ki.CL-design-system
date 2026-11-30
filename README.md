@@ -5,7 +5,7 @@ The components, styles, icons and widgets that [Ki.CL](https://github.com/kenila
 ## Run it
 
 ```bash
-cp .env.template .env   # NODE_ENV, PORT (3200 by default)
+cp .env.template .env   # NODE_ENV, PORT, KICL_CLIENT_KEY, I18N_URL
 make start              # install, build the remote on every change and serve it
 ```
 
@@ -50,7 +50,7 @@ All the CSS goes out as one stylesheet (`bundleAllCSS`). It loads with whichever
 
 ## Hosting
 
-It's set up the same way as Ki.CL-api. The `Dockerfile` builds the remote into the image, and `Server/index.ts` serves it on Cloud Run at its own `/client`. The service only accepts internal traffic and only the host's service account may call it, so it has no CORS: browsers always load it through the host's same-origin proxy, which strips the host's own prefix. `remoteEntry.js` is served `no-cache` and the hashed assets as immutable.
+It's set up the same way as Ki.CL-api. The `Dockerfile` builds the remote into the image, and `Server/index.ts` serves it on Cloud Run at its own `/client`. The server refuses any request without an `x-client-key` header that matches `KICL_CLIENT_KEY`. Every proxy in front of it adds the header, so a browser never sees the key. The service also only accepts internal traffic and only the host's service account may call it, so it has no CORS: browsers always load it through the host's same-origin proxy, which strips the host's own prefix. `remoteEntry.js` is served `no-cache` and the hashed assets as immutable.
 
 ## Release
 

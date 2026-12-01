@@ -1,0 +1,12 @@
+diff --git a/lib/index.js b/lib/index.js
+index 6e32c1694d3115d8db7107734d8cd2be14456290..9b94460b4c7dbe1090ca38fd99bf609134d31d40 100644
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -6642,6 +6642,7 @@ const isCSSFile = (fileName) => {
+ const collectCssAssets = (bundle) => {
+ 	const cssAssets = /* @__PURE__ */ new Set();
+ 	for (const [fileName, fileData] of Object.entries(bundle)) if (fileData.type === "asset" && isCSSFile(fileName)) cssAssets.add(fileName);
++	for (const fileData of Object.values(bundle)) for (const asset of fileData.viteMetadata?.importedAssets ?? []) cssAssets.delete(asset);
+ 	return cssAssets;
+ };
+ /**

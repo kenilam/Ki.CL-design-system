@@ -35,7 +35,7 @@ The remote's manifest is at `http://localhost:3200/client/mf-manifest.json`, whi
 | `design/status` | The HTTP status pages and the route `ErrorElement` |
 | `design/widgets` | `Background`, `GlobalHeader`, `SiteLogo` and `ThemeToggle` |
 
-All the CSS goes out as one stylesheet (`bundleAllCSS`). It loads with whichever module the host imports first.
+All the CSS goes out as one stylesheet (`bundleAllCSS`). It loads with whichever module the host imports first. The Chinese, Japanese and Korean font sheets are the exception: `core/styles/font.languages.ts` imports them with `?url` and adds one only when `<html lang>` needs it. `@module-federation/vite` lists every `.css` file in the build as a stylesheet of every expose ([#1605](https://github.com/module-federation/vite/issues/1605)), so a Yarn patch in `.yarn/patches` leaves `?url` stylesheets out of the manifest and the remote entry. Drop the patch once a release fixes it.
 
 `react`, `react-dom`, `react-router-dom`, `react-hook-form`, `i18next` and `react-i18next` are shared singletons. Views import routing from `design/router`, never from `react-router-dom` directly. The host has to share the same six. `HyperLink` and the status pages use the host's router context, the form components use the form context a view creates with `useForm`, and the copy comes from the host's i18next.
 

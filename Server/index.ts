@@ -36,6 +36,6 @@ app.use(
 
 app.listen(environment.PORT, () => {
   console.log(
-    `Design system on http://localhost:${environment.PORT}/client/remoteEntry.js`
+    `Design system on http://localhost:${environment.PORT}/client/mf-manifest.json`
   );
 });

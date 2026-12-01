@@ -553,7 +553,7 @@ __metadata:
     "@fontsource/barlow-semi-condensed": "npm:5.3.0"
     "@hookform/resolvers": "npm:5.5.7"
     "@mdx-js/rollup": "npm:^3.1.1"
-    "@module-federation/vite": "npm:^1.25.1"
+    "@module-federation/vite": "patch:@module-federation/vite@npm%3A1.25.1#~/.yarn/patches/@module-federation-vite-npm-1.25.1-2a70385efd.patch"
     "@types/mdx": "npm:^2.0.14"
     "@types/node": "npm:26"
     "@types/react": "npm:19.2.17"
@@ -704,7 +704,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@module-federation/vite@npm:^1.25.1":
+"@module-federation/vite@npm:1.25.1":
   version: 1.25.1
   resolution: "@module-federation/vite@npm:1.25.1"
   dependencies:
@@ -714,6 +714,19 @@ __metadata:
   peerDependencies:
     vite: ^5.1.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
   checksum: 10c0/9927ec4606bbd5fd45d835a2bb87ad3ae3746147855d5e378c2a7eaa707724796fdb327e90f09ac400b9fe9ce1e9f14c8140cbaba66535b2b60f0d2c9231511c
+  languageName: node
+  linkType: hard
+
+"@module-federation/vite@patch:@module-federation/vite@npm%3A1.25.1#~/.yarn/patches/@module-federation-vite-npm-1.25.1-2a70385efd.patch":
+  version: 1.25.1
+  resolution: "@module-federation/vite@patch:@module-federation/vite@npm%3A1.25.1#~/.yarn/patches/@module-federation-vite-npm-1.25.1-2a70385efd.patch::version=1.25.1&hash=a7d698"
+  dependencies:
+    "@module-federation/dts-plugin": "npm:2.9.4"
+    "@module-federation/runtime": "npm:2.9.4"
+    "@module-federation/sdk": "npm:2.9.4"
+  peerDependencies:
+    vite: ^5.1.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
+  checksum: 10c0/a8835ad9a2f8fe7bd469d77a725a5b8467197916029c7a7f0d64289f34c8ea01e0f8335a12107d11c130057014b057cc4a3491ca4a403d9f802e0766f30fb0d1
   languageName: node
   linkType: hard
 

@@ -47,6 +47,7 @@ export default defineConfig({
         './widgets': './src/widgets/index.ts',
       },
       bundleAllCSS: true,
+      manifest: true,
       shared: {
         react: { singleton: true, requiredVersion: '^19.0.0' },
         'react-dom': { singleton: true, requiredVersion: '^19.0.0' },

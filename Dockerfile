@@ -14,16 +14,17 @@ COPY package.json yarn.lock .yarnrc.yml ./
 COPY Design/package.json ./Design/
 COPY Server/package.json ./Server/
 
-# Dev dependencies are needed: the build uses Vite and the server runs on tsx.
 RUN yarn install --immutable
 
 COPY . .
 
 RUN yarn build
 
+RUN yarn build:server
+
 ENV NODE_ENV=production
 
 # Cloud Run supplies PORT; this is the fallback.
 EXPOSE 8080
 
-CMD ["yarn", "tsx", "Server/index.ts"]
+CMD ["node", "Server/dist/index.js"]

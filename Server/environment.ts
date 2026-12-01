@@ -1,10 +1,7 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import appRoot from 'app-root-path';
 
 try {
-  process.loadEnvFile(
-    path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../.env')
-  );
+  process.loadEnvFile(appRoot.resolve('.env'));
 } catch {
   // Cloud Run sets the environment itself.
 }

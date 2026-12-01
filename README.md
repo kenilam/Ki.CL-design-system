@@ -14,6 +14,7 @@ The remote's manifest is at `http://localhost:3200/client/mf-manifest.json`, whi
 | Command | What it does |
 | --- | --- |
 | `make run` | Build the remote on every change, and serve it and its types |
+| `make run.production` | Build the remote and bundle the server, then start it with `node`, as the image does |
 | `make build` | Build `Design/dist` only |
 | `make lint` | oxlint and stylelint |
 | `make typecheck` | `tsc --noEmit` on `Design` |

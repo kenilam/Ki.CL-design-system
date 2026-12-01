@@ -11,6 +11,7 @@ node_modules
 .cursor
 
 Design/dist
+Server/dist
 
 *.log
 .DS_Store

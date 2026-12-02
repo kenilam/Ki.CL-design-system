@@ -19,7 +19,7 @@
     "@fontsource-variable/sometype-mono": "5.3.0",
     "@fontsource/barlow": "5.3.0",
     "@fontsource/barlow-semi-condensed": "5.3.0",
-    "@hookform/resolvers": "5.5.7",
+    "@hookform/resolvers": "5.9.2",
     "classnames": "2.5.1",
     "i18next": "26.4.3",
     "include-media": "2.0.0",

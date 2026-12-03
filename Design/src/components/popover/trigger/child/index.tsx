@@ -36,15 +36,17 @@ const Child: React.FunctionComponent<Props> = ({
   const ids = usePopoverIds();
   const shared = useAttributes();
   const [node, setNode] = useState<HTMLElement | null>(null);
-  const attach = useCallback(
-    (element: HTMLElement | null) => {
-      mergeRefs(ref, setNode)(element);
-    },
-    [ref]
-  );
   const child = children as React.ReactElement<
     React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLElement> }
   >;
+  const own = child.props.ref;
+  // The child keeps its own ref, as with any `asChild`.
+  const attach = useCallback(
+    (element: HTMLElement | null) => {
+      mergeRefs(ref, own, setNode)(element);
+    },
+    [own, ref]
+  );
 
   useInterest(node);
 

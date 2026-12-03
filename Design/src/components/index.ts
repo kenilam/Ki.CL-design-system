@@ -188,7 +188,6 @@ import {
 } from './page-indicator';
 import { ScrollIndicator, type ScrollIndicatorProps } from './scroll-indicator';
 import {
-  NameHint,
   Popover,
   PopoverContent,
   PopoverHint,
@@ -286,7 +285,7 @@ import {
   DISPLAYS as LAYOUT_DISPLAYS,
 } from './layout/spec';
 import { LIST_IS } from './list/spec';
-import { usePopover } from './popover/context';
+import { usePopover, usePopoverTrigger } from './popover/context';
 import {
   POPOVER_PLACEMENTS,
   POPOVER_VARIANTS,
@@ -569,8 +568,8 @@ export {
   LAYOUT_AUTO_FLOWS,
   LAYOUT_DISPLAYS,
   LIST_IS,
-  NameHint,
   usePopover,
+  usePopoverTrigger,
   POPOVER_PLACEMENTS,
   POPOVER_VARIANTS,
   type PopoverPlacement,

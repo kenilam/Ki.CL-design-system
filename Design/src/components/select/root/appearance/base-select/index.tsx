@@ -4,7 +4,7 @@ import React from 'react';
 import classNames from 'classnames';
 
 // Components
-import { NameHint, useFormItemControl } from 'design/components';
+import { useFormItemControl } from 'design/components';
 
 // Styles
 import './picker.scss';
@@ -15,6 +15,7 @@ import './styles.scss';
 import { CLASS_NAME } from 'design/components/select/constants';
 
 // Partials
+import { Named } from 'design/components/select/root/named';
 import { Placeholder } from 'design/components/select/root/placeholder';
 import { Contents } from './contents';
 
@@ -37,7 +38,7 @@ const BaseSelect: React.FunctionComponent<Props> = ({
   const [axis, edge, align = 'start'] = placement.split('-');
 
   return (
-    <NameHint label={rest['aria-label']}>
+    <Named label={rest['aria-label']}>
       <select
         ref={ref}
         className={classNames(
@@ -68,7 +69,7 @@ const BaseSelect: React.FunctionComponent<Props> = ({
           <Placeholder>{placeholder}</Placeholder>
         ) : null}
       </select>
-    </NameHint>
+    </Named>
   );
 };
 

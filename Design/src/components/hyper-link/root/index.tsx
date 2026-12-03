@@ -5,7 +5,7 @@ import { Link, NavLink } from 'design/router';
 
 // Components
 import { Layout } from 'design/components/layout';
-import { BUTTON_LAYOUT as LAYOUT, NameHint } from 'design/components';
+import { BUTTON_LAYOUT as LAYOUT } from 'design/components';
 
 // Spec
 import type * as Spec from 'design/components/hyper-link/spec';
@@ -17,6 +17,7 @@ import { useHyperLink } from 'design/components/hyper-link/context';
 import { getAnchorProps } from './anchor-props';
 import { getLinkProps } from './link-props';
 import { Contents } from './contents';
+import { Named } from './named';
 import { useAttributes } from './use-attributes';
 
 const KINDS = {
@@ -82,9 +83,7 @@ const Root: React.FunctionComponent<Props> = ({
   };
 
   const link = (
-    <NameHint label={isIcon ? rest['aria-label'] : undefined}>
-      {links[kind]}
-    </NameHint>
+    <Named label={isIcon ? rest['aria-label'] : undefined}>{links[kind]}</Named>
   );
 
   if (!lookLikeButton) {

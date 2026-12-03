@@ -5,6 +5,9 @@ import classNames from 'classnames';
 
 // Components
 import { Heading } from 'design/components';
+
+// Helpers
+import { mergeRefs } from 'design/helper';
 import { Marker } from 'design/components/details/marker';
 
 // Spec
@@ -15,6 +18,7 @@ import { CLASS_NAME } from 'design/components/details/constants';
 
 // Partials
 import { Summary } from './summary';
+import { useEscape } from './use-escape';
 import { useToggle } from './use-toggle';
 
 const Root: React.FunctionComponent<
@@ -26,10 +30,12 @@ const Root: React.FunctionComponent<
   heading,
   marker = true,
   onToggle,
+  ref,
   summary,
   ...rest
 }) => {
   const toggle = useToggle(onToggle);
+  const escape = useEscape();
   const space = gap ?? (heading ? 'narrow' : undefined);
 
   return (
@@ -44,6 +50,7 @@ const Root: React.FunctionComponent<
         className
       )}
       onToggle={toggle}
+      ref={mergeRefs(ref, escape)}
     >
       <Summary>
         {heading ? (

@@ -3,9 +3,6 @@ import React from 'react';
 // Libraries
 import classNames from 'classnames';
 
-// Components
-import { NameHint } from 'design/components';
-
 // Styles
 import './styles.scss';
 
@@ -13,6 +10,7 @@ import './styles.scss';
 import { CLASS_NAME } from 'design/components/select/constants';
 
 // Partials
+import { Named } from 'design/components/select/root/named';
 import { Placeholder } from 'design/components/select/root/placeholder';
 import { Face } from './face';
 import { Options } from './options';
@@ -44,14 +42,14 @@ const Auto: React.FunctionComponent<Props> = ({
       )}
     >
       <Face>{children}</Face>
-      <NameHint label={rest['aria-label']}>
+      <Named label={rest['aria-label']}>
         <select {...control}>
           <Options>{children}</Options>
           {rest.placeholder !== undefined ? (
             <Placeholder>{rest.placeholder}</Placeholder>
           ) : null}
         </select>
-      </NameHint>
+      </Named>
     </span>
   );
 };

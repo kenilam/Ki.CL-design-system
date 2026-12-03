@@ -1,7 +1,6 @@
 import React from 'react';
 
 // Components
-import { NameHint } from 'design/components';
 import { Layout } from 'design/components/layout';
 import { truncateText } from 'design/helper';
 
@@ -15,6 +14,7 @@ import { LAYOUT, hasText } from './class-names';
 // Partials
 import { getBusyAttributes } from './busy-attributes';
 import { getButtonContent } from './content';
+import { Named } from './named';
 
 // Styles
 import './styles.scss';
@@ -67,7 +67,7 @@ const Button = React.forwardRef<HTMLButtonElement, Spec.Props>((props, ref) => {
       justifyContent={justifyContent}
       justifyItems={justifyItems}
     >
-      <NameHint label={label}>
+      <Named label={label}>
         <button
           {...rest}
           {...getBusyAttributes({ busy, onClick })}
@@ -80,7 +80,7 @@ const Button = React.forwardRef<HTMLButtonElement, Spec.Props>((props, ref) => {
           {truncateText(content.children)}
           {truncateText(content.after)}
         </button>
-      </NameHint>
+      </Named>
     </Layout>
   );
 });

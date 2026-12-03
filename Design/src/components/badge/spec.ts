@@ -14,7 +14,7 @@ export const BADGE_VARIANTS = VARIANTS.filter(
 );
 
 export type BadgeIs =
-  'a' | 'abbr' | 'button' | 'div' | 'li' | 'mark' | 'span' | 'time';
+  'a' | 'abbr' | 'button' | 'div' | 'label' | 'li' | 'mark' | 'span' | 'time';
 
 type OwnProps = Pick<ButtonProps, 'level' | 'size'> & {
   variant?: BadgeVariant;

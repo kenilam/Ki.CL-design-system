@@ -43,6 +43,16 @@
     inline-size: 1em;
   }
 
+  // An icon alone is a circle. Text arrives wrapped in a span, so an svg as the only child means no text.
+  &:has(> svg):not(:has(> :not(svg))) {
+    --kicl--components--badge--padding-inline: var(
+      --kicl--components--badge--padding-block
+    );
+
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+
   &--variant--primary {
     --kicl--components--badge--background-color: var(
       --kicl--components--badge--tone

@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { isValidElement } from 'react';
+
+import type { CardFooterProps } from 'design/components/card';
 
 // Components
 import { SheetFooter } from 'design/components/sheet/footer';
@@ -17,7 +19,10 @@ const Footer: React.FunctionComponent = () => {
     return null;
   }
 
-  return (
+  // A footer passed as its own SheetFooter keeps its own props, its alignment among them; anything else sits at the end.
+  return isValidElement(footer) && footer.type === SheetFooter ? (
+    <SheetFooter {...(footer.props as CardFooterProps)} ref={ref} />
+  ) : (
     <SheetFooter justifyContent='end' ref={ref}>
       {footer}
     </SheetFooter>

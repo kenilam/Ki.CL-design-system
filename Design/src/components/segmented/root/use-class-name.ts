@@ -17,8 +17,6 @@ const useClassName = (className: SegmentedProps['className']) => {
     hasLegend ? `${CLASS_NAME}--with-legend` : null,
     isPanel ? `${CLASS_NAME}--popover` : null,
     block ? 'kicl-border-radius-sm' : 'kicl-border-radius-md',
-    !hasLegend && !isPanel ? 'kicl-padding-block-narrowest' : null,
-    !hasLegend && !isPanel ? 'kicl-padding-inline-narrowest' : null,
     'kicl-position-relative',
     className
   );

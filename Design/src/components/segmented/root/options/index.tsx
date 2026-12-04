@@ -31,7 +31,7 @@ const onBlur = (event: React.FocusEvent<HTMLDivElement>) => {
 };
 
 const SegmentedOptions: React.FunctionComponent = () => {
-  const { children, hasLegend, isPanel, optionsRef } = useSegmented();
+  const { children, isPanel, optionsRef } = useSegmented();
   const { options } = legendOf(children);
 
   return (
@@ -42,8 +42,8 @@ const SegmentedOptions: React.FunctionComponent = () => {
           'kicl-justify-self-stretch',
           'kicl-min-inline-size-0',
           isPanel ? null : `${CLASS_NAME}--row`,
-          hasLegend && !isPanel ? 'kicl-padding-block-narrowest' : null,
-          hasLegend && !isPanel ? 'kicl-padding-inline-narrowest' : null,
+          isPanel ? null : 'kicl-padding-block-narrowest',
+          isPanel ? null : 'kicl-padding-inline-narrowest',
           'kicl-position-relative'
         )}
         onBlur={isPanel ? undefined : onBlur}

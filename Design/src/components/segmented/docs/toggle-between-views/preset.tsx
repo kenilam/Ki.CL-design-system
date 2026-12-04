@@ -8,15 +8,16 @@ import { Preset as Origin } from 'design/mdx/preview';
 import { Preview } from './preview';
 import source from './preview.tsx?raw';
 
-const description = <Copy id='segmented_preset_scrolls_when_narrow' />;
+const description = <Copy id='segmented_preset_toggle_between_views' />;
 
-const name = 'Scrolls when narrow';
+const name = 'Toggle between views';
 
 const Preset = (
   <Origin
     code={source}
+    controls={{ defaultValue: ['list', 'grid', 'map'] }}
     description={description}
-    label='segmented_preset_scrolls_when_narrow_name'
+    label='segmented_preset_toggle_between_views_name'
     name={name}
   >
     <Preview />

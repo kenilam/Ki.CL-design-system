@@ -21,7 +21,6 @@ const Segmented = React.forwardRef<HTMLFieldSetElement, SegmentedProps>(
       children,
       className,
       collapse,
-      collapsed,
       defaultValue,
       disabled,
       name,
@@ -38,7 +37,6 @@ const Segmented = React.forwardRef<HTMLFieldSetElement, SegmentedProps>(
         aria-label={rest['aria-label']}
         block={block}
         collapse={collapse}
-        collapsed={collapsed}
         defaultValue={defaultValue}
         disabled={disabled}
         name={name}

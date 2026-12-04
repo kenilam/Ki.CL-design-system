@@ -8,15 +8,15 @@ import { Preset as Origin } from 'design/mdx/preview';
 import { Preview } from './preview';
 import source from './preview.tsx?raw';
 
-const description = <Copy id='segmented_preset_many_options' />;
+const description = <Copy id='segmented_preset_with_icons' />;
 
-const name = 'Many options';
+const name = 'With icons';
 
 const Preset = (
   <Origin
     code={source}
     description={description}
-    label='segmented_preset_many_options_name'
+    label='segmented_preset_with_icons_name'
     name={name}
   >
     <Preview />

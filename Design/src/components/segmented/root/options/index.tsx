@@ -31,26 +31,24 @@ const onBlur = (event: React.FocusEvent<HTMLDivElement>) => {
 };
 
 const SegmentedOptions: React.FunctionComponent = () => {
-  const { children, collapse, collapsed, hasLegend, isPanel } = useSegmented();
+  const { children, isPanel, optionsRef } = useSegmented();
   const { options } = legendOf(children);
-  const scrolls = collapse === 'scroll';
-  const stacks = collapse === 'stack';
 
   return (
-    <Layout display={stacks ? 'flex' : undefined} gap='none' wrap={stacks}>
+    <Layout gap='none'>
       <div
         className={classNames(
           CLASS_NAME,
+          'kicl-justify-self-stretch',
           'kicl-min-inline-size-0',
-          scrolls ? `${CLASS_NAME}--collapse--scroll` : null,
-          scrolls && collapsed ? `${CLASS_NAME}--collapsed` : null,
-          stacks ? `${CLASS_NAME}--collapse--stack` : null,
-          hasLegend && !isPanel ? 'kicl-padding-block-narrowest' : null,
-          hasLegend && !isPanel ? 'kicl-padding-inline-narrowest' : null,
+          isPanel ? null : `${CLASS_NAME}--row`,
+          isPanel ? null : 'kicl-padding-block-narrowest',
+          isPanel ? null : 'kicl-padding-inline-narrowest',
           'kicl-position-relative'
         )}
-        onBlur={scrolls ? onBlur : undefined}
-        onPointerLeave={scrolls ? back : undefined}
+        onBlur={isPanel ? undefined : onBlur}
+        onPointerLeave={isPanel ? undefined : back}
+        ref={optionsRef}
       >
         {options}
       </div>

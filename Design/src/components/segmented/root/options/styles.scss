@@ -1,26 +1,10 @@
-@mixin scroll {
-  --kicl--components--segmented--item--scroll-initial-target: nearest;
-  --kicl--components--segmented--item--scroll-snap-align: start;
-  --kicl--components--segmented--options--grid-auto-columns: max-content;
-
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scroll-behavior: smooth;
-  scroll-snap-type: inline mandatory;
-  white-space: nowrap;
-
-  @include scroll-fade(inline);
-
-  scroll-padding-inline: var(--kicl-scroll-fade-distance);
-
-  @media (prefers-reduced-motion: reduce) {
-    scroll-behavior: auto;
-  }
-}
-
+// Options share the row while every label fits its share; past that each takes its label's width, and the row scrolls once even that runs out.
 :root {
   --kicl--components--segmented--options--background-color: transparent;
-  --kicl--components--segmented--options--grid-auto-columns: minmax(0, 1fr);
+  --kicl--components--segmented--options--grid-auto-columns: minmax(
+    max-content,
+    1fr
+  );
   --kicl--components--segmented--options--grid-auto-flow: column;
   --kicl--components--segmented--options--opacity: 1;
 }
@@ -52,6 +36,11 @@
     }
   }
 
+  &:has(:checked:focus-visible)::before {
+    outline: var(--kicl-outline-width) dashed var(--kicl-outline-color);
+    outline-offset: var(--kicl-size-1px);
+  }
+
   &:not(:has(:checked))::before {
     content: none;
   }
@@ -62,19 +51,22 @@
     }
   }
 
-  &--collapse--scroll {
-    @include query('≤narrow') {
-      @include scroll;
-    }
-  }
+  &--row {
+    --kicl--components--segmented--item--scroll-initial-target: nearest;
+    --kicl--components--segmented--item--scroll-snap-align: start;
 
-  &--collapsed {
-    @include scroll;
-  }
-
-  // An option keeps its label on one line, so the row breaks between options instead.
-  &--collapse--stack > * {
-    flex: 1 1 max-content;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-behavior: smooth;
+    scroll-snap-type: inline mandatory;
     white-space: nowrap;
+
+    @include scroll-fade(inline);
+
+    scroll-padding-inline: var(--kicl-scroll-fade-distance);
+
+    @media (prefers-reduced-motion: reduce) {
+      scroll-behavior: auto;
+    }
   }
 }

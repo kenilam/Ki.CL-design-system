@@ -546,6 +546,8 @@
   "sheet_preset_long_content_name": "Long content",
   "sheet_preset_not_closable": "There’s no close button and Escape does nothing, so your own code decides when it closes, like the Done button here.",
   "sheet_preset_not_closable_name": "Not closable",
+  "sheet_preset_own_footer": "A footer passed as a `SheetFooter` of your own keeps its props, so here `justifyContent='stretch'` lets the field fill the footer beside its button. Any other footer sits at the end.",
+  "sheet_preset_own_footer_name": "Own footer",
   "skeleton_intro": "A placeholder in the shape of content that’s still loading, so the page doesn’t jump when it arrives.",
   "skeleton_preset_avatar": "Stands in for a profile picture.",
   "skeleton_preset_avatar_and_photo": "For a block with more than one piece, like an avatar beside a photo. Use one skeleton per piece, laid out the way the content will be.",

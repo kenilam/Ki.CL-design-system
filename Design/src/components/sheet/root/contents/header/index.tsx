@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { isValidElement } from 'react';
+
+import type { CardHeaderProps } from 'design/components/card';
 
 // Components
 import { SheetHeader } from 'design/components/sheet/header';
@@ -17,7 +19,14 @@ const Header: React.FunctionComponent = () => {
     return null;
   }
 
-  return (
+  // A header passed as its own SheetHeader keeps its own props; the sheet adds only what names and measures it.
+  return isValidElement(header) && header.type === SheetHeader ? (
+    <SheetHeader
+      {...(header.props as CardHeaderProps)}
+      id={`${id}--header`}
+      ref={ref}
+    />
+  ) : (
     <SheetHeader id={`${id}--header`} ref={ref}>
       {header}
     </SheetHeader>

@@ -3,6 +3,9 @@ import React from 'react';
 // Components
 import { Layout } from 'design/components/layout';
 
+// Helpers
+import { mergeRefs } from 'design/helper';
+
 // Spec
 import type { SegmentedProps } from 'design/components/segmented/spec';
 
@@ -19,8 +22,9 @@ import { useClassName } from './use-class-name';
 type Props = Pick<SegmentedProps, 'className'> &
   Omit<React.ComponentProps<'fieldset'>, 'defaultValue' | 'onChange'>;
 
-const Root: React.FunctionComponent<Props> = ({ className, ...rest }) => {
-  const { disabled, hasLegend, isPanel, isPopover } = useSegmented();
+const Root: React.FunctionComponent<Props> = ({ className, ref, ...rest }) => {
+  const { disabled, fieldsetRef, hasLegend, isPanel, isPopover } =
+    useSegmented();
 
   return (
     <Layout
@@ -30,6 +34,7 @@ const Root: React.FunctionComponent<Props> = ({ className, ...rest }) => {
       <fieldset
         className={useClassName(className)}
         disabled={disabled}
+        ref={mergeRefs(ref, fieldsetRef)}
         {...rest}
       >
         <SegmentedLegend />

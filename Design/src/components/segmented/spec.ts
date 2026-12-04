@@ -15,32 +15,19 @@ export type SegmentedProps = Omit<
   name?: string;
 } & (
     | {
-        /** Applies at the `narrow` breakpoint and below. */
+        /**
+         * What the options do once they no longer fit on one row: `scroll`
+         * scrolls the row sideways, `popover` shows only the choice and opens
+         * the rest in a popover. Until then they share the row.
+         */
+        collapse?: 'scroll';
+        placement?: never;
+        variant?: never;
+      }
+    | {
         collapse: 'popover';
-        /** Uses the collapsed layout at every width. */
-        collapsed?: boolean;
         placement?: PopoverPlacement;
         variant?: PopoverVariant;
-      }
-    | {
-        collapse: 'scroll';
-        collapsed?: boolean;
-        placement?: never;
-        variant?: never;
-      }
-    | {
-        /** Puts each option on its own line once they no longer fit on one. */
-        collapse: 'stack';
-        collapsed?: never;
-        placement?: never;
-        variant?: never;
-      }
-    | {
-        /** Without it, the options share the width at any size. */
-        collapse?: never;
-        collapsed?: never;
-        placement?: never;
-        variant?: never;
       }
   );
 

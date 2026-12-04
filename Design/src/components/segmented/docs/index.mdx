@@ -1,24 +1,14 @@
-import { Preset as Basic } from './basic';
-import { Preset as ScrollsWhenNarrow } from './scrolls-when-narrow';
-import { Preset as StacksWhenNarrow } from './stacks-when-narrow';
-import { Preset as ADropdownWhenNarrow } from './a-dropdown-when-narrow';
-import { Preset as WithALegend } from './with-a-legend';
-import { Preset as Icons } from './icons';
-import { Preset as ManyOptions } from './many-options';
+import { Preset as ToggleBetweenViews } from './toggle-between-views';
+import { Preset as WithIcons } from './with-icons';
+import { Preset as LongScroll } from './long-scroll';
 import { Preset as InAForm } from './in-a-form';
-import { Preset as NothingChosen } from './nothing-chosen';
 import { CONTROLS } from './controls';
 
 <Text><Copy id='segmented_intro' /></Text>
 
-<Preview controls={CONTROLS}>
-  {Basic}
-  {ScrollsWhenNarrow}
-  {StacksWhenNarrow}
-  {ADropdownWhenNarrow}
-  {WithALegend}
-  {Icons}
-  {ManyOptions}
+<Preview controls={CONTROLS} replay>
+  {ToggleBetweenViews}
+  {WithIcons}
+  {LongScroll}
   {InAForm}
-  {NothingChosen}
 </Preview>

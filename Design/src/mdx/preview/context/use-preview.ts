@@ -18,7 +18,7 @@ type Props = React.PropsWithChildren<{
   controls?: ControlsSpec;
   /**
    * Mounts the example again when a control changes, for a component that
-   * only animates as it first renders.
+   * only animates or reads a prop, such as `defaultValue`, as it first renders.
    */
   replay?: boolean;
   /**

@@ -6,14 +6,7 @@ import type { Props } from 'design/components/segmented/docs/controls';
 
 const Preview: React.FC<Props> = (props) => {
   return (
-    <Segmented
-      aria-label='Month'
-      className='kicl-inline-size-columns-4'
-      collapse='scroll'
-      collapsed
-      defaultValue='may'
-      {...props}
-    >
+    <Segmented aria-label='Month' defaultValue='may' {...props}>
       <SegmentedItem value='january'>January</SegmentedItem>
       <SegmentedItem value='february'>February</SegmentedItem>
       <SegmentedItem value='march'>March</SegmentedItem>

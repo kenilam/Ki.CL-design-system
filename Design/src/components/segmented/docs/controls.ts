@@ -3,18 +3,24 @@ import { POPOVER_PLACEMENTS, POPOVER_VARIANTS } from 'design/components';
 import type { Controlled, ControlsSpec } from 'design/mdx/preview';
 
 export const CONTROLS = {
-  block: 'boolean',
-  disabled: 'boolean',
+  block: { options: 'boolean', live: true },
+  disabled: { options: 'boolean', live: true },
 } satisfies ControlsSpec;
 
-export const POPOVER_CONTROLS = {
-  placement: POPOVER_PLACEMENTS,
-  variant: { options: POPOVER_VARIANTS, default: 'primary' },
+const POPOVER = { collapse: 'popover' };
+
+export const COLLAPSE_CONTROLS = {
+  collapse: { options: ['scroll', 'popover'], default: 'scroll', live: true },
+  placement: { options: POPOVER_PLACEMENTS, when: POPOVER, live: true },
+  variant: {
+    options: POPOVER_VARIANTS,
+    default: 'primary',
+    when: POPOVER,
+    live: true,
+  },
 } satisfies ControlsSpec;
 
-export type Props = Controlled<typeof Segmented, keyof typeof CONTROLS>;
-
-export type PopoverProps = Controlled<
+export type Props = Controlled<
   typeof Segmented,
-  keyof typeof CONTROLS | keyof typeof POPOVER_CONTROLS
+  keyof typeof CONTROLS | 'defaultValue'
 >;

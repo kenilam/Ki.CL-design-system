@@ -34,4 +34,10 @@
     outline: var(--kicl-outline-width) dashed var(--kicl-outline-color);
     outline-offset: var(--kicl-size-1px);
   }
+
+  @supports (anchor-name: --a) {
+    &:has(:checked:focus-visible) {
+      outline: none;
+    }
+  }
 }

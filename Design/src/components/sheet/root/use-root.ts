@@ -30,7 +30,7 @@ const useRoot = (
     : 'none';
 
   useModal(node, modal);
-  useToggle(node, onOpenChange);
+  useToggle(node, { defaultOpen, onOpenChange });
   useDismiss(node, sheet.closable);
   useClosedBy(node, closedby);
 

@@ -11,6 +11,12 @@
     var(--kicl-color-white) 10%
   );
   --kicl--components--popover--border-color: transparent;
+  --kicl--components--popover--enter-duration: var(
+    --kicl-transition-duration-fastest
+  );
+  --kicl--components--popover--leave-duration: var(
+    --kicl-transition-duration-dismissal-high
+  );
   --kicl--components--popover--padding: var(--kicl-gutter-narrower)
     var(--kicl-gutter-narrow);
 

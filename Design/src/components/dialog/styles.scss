@@ -1,12 +1,21 @@
+$motion: var(--kicl--components--dialog--transition-duration)
+  var(--kicl--components--dialog--transition-timing-function);
+
 :root {
   --kicl--components--dialog--background-color: var(--kicl-color-white);
   --kicl--components--dialog--block-size: auto;
   --kicl--components--dialog--block-size--starting-style: auto;
   --kicl--components--dialog--border-radius: var(--kicl-size);
   --kicl--components--dialog--close-inset-inline-end: auto;
+  --kicl--components--dialog--enter-duration: var(
+    --kicl-transition-duration-fast
+  );
   --kicl--components--dialog--header-grid-area: auto;
   --kicl--components--dialog--header-padding-inline-end: 0;
   --kicl--components--dialog--inline-size: auto;
+  --kicl--components--dialog--leave-duration: var(
+    --kicl-transition-duration-dismissal-low
+  );
   --kicl--components--dialog--max-inline-size: var(--kicl-columns-6);
   --kicl--components--dialog--min-block-size: auto;
   --kicl--components--dialog--offset: var(--kicl-gutter-extreme);
@@ -45,12 +54,22 @@
 
 .kicl--components--dialog {
   &[open] {
+    --kicl--components--dialog--transition-duration: var(
+      --kicl--components--dialog--enter-duration
+    );
+    --kicl--components--dialog--transition-timing-function: var(
+      --kicl-ease-out
+    );
     --kicl--components--dialog--panel-opacity: 1;
     --kicl--components--dialog--panel-translate: none;
     --kicl--components--dialog--panel-view-transition-name: kicl--components--dialog;
   }
 
   &:not([open]) {
+    --kicl--components--dialog--transition-duration: var(
+      --kicl--components--dialog--leave-duration
+    );
+    --kicl--components--dialog--transition-timing-function: var(--kicl-ease-in);
     --kicl--components--dialog--backdrop--backdrop-filter--brightness: 100%;
     --kicl--components--dialog--backdrop--backdrop-filter--blur: 0;
     --kicl--components--dialog--backdrop--background-color: transparent;
@@ -108,8 +127,8 @@
   margin: auto;
   max-inline-size: 100dvi;
   transition:
-    display var(--kicl-transition-duration-fast) allow-discrete,
-    overlay var(--kicl-transition-duration-fast) allow-discrete;
+    display $motion allow-discrete,
+    overlay $motion allow-discrete;
 
   @include query('≤narrow') {
     --kicl--components--dialog--min-block-size: calc(
@@ -138,7 +157,7 @@
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(kicl--components--dialog) {
     animation: kicl--components--dialog--leave
-      var(--kicl-transition-duration-fast) both;
+      var(--kicl--components--dialog--leave-duration) var(--kicl-ease-in) both;
   }
 }
 

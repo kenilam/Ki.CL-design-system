@@ -12,6 +12,9 @@
   --kicl-transition-duration-fast: #{$speed * 0.8};
   --kicl-transition-duration-faster: #{$speed * 0.6};
   --kicl-transition-duration-fastest: #{$speed * 0.2};
+  --kicl-transition-duration-dismissal-low: #{$speed * 0.15};
+  --kicl-transition-duration-dismissal-medium: #{$speed * 0.1};
+  --kicl-transition-duration-dismissal-high: #{$speed * 0.02};
   --kicl-transition-duration-instant: 0s;
 }
 

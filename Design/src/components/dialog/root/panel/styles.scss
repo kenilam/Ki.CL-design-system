@@ -1,3 +1,6 @@
+$motion: var(--kicl--components--dialog--transition-duration)
+  var(--kicl--components--dialog--transition-timing-function);
+
 .kicl--components--dialog__panel {
   background-color: var(--kicl--components--dialog--background-color);
   block-size: var(--kicl--components--dialog--block-size);
@@ -29,9 +32,9 @@
   );
   padding-inline: var(--kicl--components--dialog--padding-inline);
   transition:
-    block-size var(--kicl-transition-duration-fast),
-    opacity var(--kicl-transition-duration-fast),
-    translate var(--kicl-transition-duration-fast);
+    block-size $motion,
+    opacity $motion,
+    translate $motion;
   translate: var(--kicl--components--dialog--panel-translate);
   view-transition-name: var(
     --kicl--components--dialog--panel-view-transition-name

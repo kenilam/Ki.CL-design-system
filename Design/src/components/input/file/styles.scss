@@ -38,11 +38,6 @@
     );
   }
 
-  &:has(input:focus-visible) {
-    outline: var(--kicl-outline-width) dashed var(--kicl-outline-color);
-    outline-offset: var(--kicl-size-1px);
-  }
-
   &:has(input:disabled) {
     --kicl--components--input--file--background-color: var(
       --kicl-surface-glass-color

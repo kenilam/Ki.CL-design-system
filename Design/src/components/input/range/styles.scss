@@ -18,11 +18,11 @@
   --kicl--components--input--padding-block: var(#{$input}--ring);
   --kicl--components--input--padding-inline: var(#{$input}--ring);
   --kicl--components--input--read-only-background-color: transparent;
+  --kicl-outline-style: none;
 
   appearance: none;
   block-size: calc(var(#{$input}--thumb-box) + var(#{$input}--ring) * 2);
   min-inline-size: var(--kicl-size-4x);
-  outline: none;
 
   &:focus {
     --kicl--components--input--thumb: var(#{$input}--thumb-box);

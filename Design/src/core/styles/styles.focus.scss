@@ -1,6 +1,14 @@
+// Not inherited, so a control that turns its ring off doesn't turn off the
+// rings of what's inside it, such as a slider's thumb.
+@property --kicl-outline-style {
+  syntax: 'none | dashed';
+  inherits: false;
+  initial-value: dashed;
+}
+
 :root {
   --kicl-outline-color: var(--kicl-color-grey-700);
-  --kicl-outline-style: none;
+  --kicl-outline-offset: var(--kicl-size-1px);
   --kicl-outline-width: var(--kicl-size-1px);
 }
 
@@ -12,26 +20,61 @@
   --kicl-outline-color: var(--kicl-color-black);
 }
 
+@mixin -ring {
+  outline: var(--kicl-outline-width) var(--kicl-outline-style, dashed)
+    var(--kicl-outline-color);
+  outline-offset: var(--kicl-outline-offset);
+}
+
+// Every focus ring on the site. A part that draws it on something other than
+// the focused control is chained here, and the control inside it sets
+// `--kicl-outline-style: none` where it would show.
+:is(
+  a,
+  button,
+  dialog,
+  input,
+  option,
+  select,
+  summary,
+  textarea,
+  video
+):focus-visible,
+.kicl-overflow-auto:focus-visible,
+.kicl-overflow-scroll:focus-visible,
+.kicl-overflow-x-auto:focus-visible,
+.kicl-overflow-x-scroll:focus-visible,
+.kicl-overflow-y-auto:focus-visible,
+.kicl-overflow-y-scroll:focus-visible,
+.kicl--components--popover__content:focus-visible,
+.kicl--components--input-group:has(
+  .kicl--components--input-group__control:focus-visible
+),
+.kicl--components--input--file:has(input:focus-visible),
+.kicl--components--segmented__item:has(:focus-visible),
+.kicl--components--segmented__options:has(:checked:focus-visible)::before,
+.kicl--components--select:has(
+  > .kicl--components--select__control:focus-visible
+) {
+  @include -ring;
+}
+
+// A browser drops a whole selector list when it doesn't know one of its
+// pseudo-elements, so each browser's own gets a rule.
+input[type='range']:focus-visible::-webkit-slider-thumb {
+  @include -ring;
+}
+
+input[type='range']:focus-visible::-moz-range-thumb {
+  @include -ring;
+}
+
+input[type='date' i]::-webkit-calendar-picker-indicator:focus {
+  @include -ring;
+}
+
 // Only script focuses these (`#main` after a route change), so they don't need
 // a focus ring.
 [tabindex='-1']:focus {
   outline: none;
-}
-
-a,
-textarea,
-select,
-option,
-input,
-button,
-summary,
-video {
-  outline-color: var(--kicl-outline-color);
-  outline-style: var(--kicl-outline-style);
-  outline-offset: var(--kicl-size-1px);
-  outline-width: var(--kicl-outline-width);
-
-  &:focus-visible {
-    --kicl-outline-style: dashed;
-  }
 }

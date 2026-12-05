@@ -36,11 +36,6 @@
     }
   }
 
-  &:has(:checked:focus-visible)::before {
-    outline: var(--kicl-outline-width) dashed var(--kicl-outline-color);
-    outline-offset: var(--kicl-size-1px);
-  }
-
   &:not(:has(:checked))::before {
     content: none;
   }

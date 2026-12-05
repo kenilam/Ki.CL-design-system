@@ -1,9 +1,9 @@
 .kicl--components--select__trigger {
+  // The select already draws the focus ring.
+  --kicl-outline-style: none;
+
   color: inherit;
   min-inline-size: 0;
-
-  // The select already draws the focus ring.
-  outline: none;
 
   &::after {
     animation: kicl-revolving 1s linear infinite;

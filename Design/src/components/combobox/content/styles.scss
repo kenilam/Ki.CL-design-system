@@ -1,4 +1,11 @@
 .kicl--components--combobox__content {
+  --kicl--components--popover--enter-duration: var(
+    --kicl-transition-duration-fastest
+  );
+  --kicl--components--popover--leave-duration: var(
+    --kicl-transition-duration-dismissal-high
+  );
+
   @supports (position-area: block-end) {
     inline-size: anchor-size(inline);
   }

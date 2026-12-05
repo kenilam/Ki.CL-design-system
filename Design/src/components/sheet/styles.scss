@@ -6,9 +6,15 @@
 
 :root {
   --kicl--components--sheet--direction: 1;
+  --kicl--components--sheet--enter-duration: var(
+    --kicl-transition-duration-fast
+  );
   --kicl--components--sheet--foot: ;
   --kicl--components--sheet--footer-block-size: 0px;
   --kicl--components--sheet--head: ;
+  --kicl--components--sheet--leave-duration: var(
+    --kicl-transition-duration-dismissal-low
+  );
   --kicl--components--sheet--header-block-size: 0px;
   --kicl--components--sheet--header-child-grid-column: auto;
   --kicl--components--sheet--header-grid-row: auto;
@@ -46,6 +52,8 @@
   );
   $from: calc(#{$x} * var(--kicl-gutter-wide))
     calc(var(--kicl--components--sheet--side-block) * var(--kicl-gutter-wide));
+  $enter: var(--kicl--components--sheet--enter-duration) var(--kicl-ease-out);
+  $leave: var(--kicl--components--sheet--leave-duration) var(--kicl-ease-in);
 
   // The inline axis turns around in right-to-left text; `translate` and `box-shadow` don't.
   &:dir(rtl) {
@@ -70,10 +78,10 @@
   scroll-padding-block: var(--kicl--components--sheet--header-block-size)
     var(--kicl--components--sheet--footer-block-size);
   transition:
-    display var(--kicl-transition-duration-fast) allow-discrete,
-    opacity var(--kicl-transition-duration-fast),
-    overlay var(--kicl-transition-duration-fast) allow-discrete,
-    translate var(--kicl-transition-duration-fast);
+    display $enter allow-discrete,
+    opacity $enter,
+    overlay $enter allow-discrete,
+    translate $enter;
   translate: 0 0;
 
   // Card's own `display` would keep it on screen while closed. Open modal, it
@@ -81,6 +89,8 @@
   &:not(:popover-open, [open]) {
     display: none;
     opacity: 0;
+    transition-duration: var(--kicl--components--sheet--leave-duration);
+    transition-timing-function: var(--kicl-ease-in);
     translate: $from;
   }
 
@@ -93,14 +103,16 @@
     backdrop-filter: blur(0);
     pointer-events: none;
     transition:
-      backdrop-filter var(--kicl-transition-duration-fast),
-      display var(--kicl-transition-duration-fast) allow-discrete,
-      overlay var(--kicl-transition-duration-fast) allow-discrete;
+      backdrop-filter $leave,
+      display $leave allow-discrete,
+      overlay $leave allow-discrete;
   }
 
   &[open]::backdrop {
     pointer-events: auto;
     backdrop-filter: blur(var(--kicl-size-half));
+    transition-duration: var(--kicl--components--sheet--enter-duration);
+    transition-timing-function: var(--kicl-ease-out);
 
     @starting-style {
       backdrop-filter: blur(0);

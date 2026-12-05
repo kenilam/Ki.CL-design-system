@@ -1,15 +1,23 @@
 $direction: var(--kicl--components--notification-group--direction);
 $peek: var(--kicl-gutter-narrower);
+$enter: var(--kicl--components--notification-group--enter-duration)
+  var(--kicl-ease-out);
 
 :root {
   --kicl--components--notification-group--collapsed: 0;
   --kicl--components--notification-group--direction: 1;
+  --kicl--components--notification-group--enter-duration: var(
+    --kicl-transition-duration-faster
+  );
   --kicl--components--notification-group--item-pointer-events: auto;
   --kicl--components--notification-group--item-transform-origin: 50% 100%;
   --kicl--components--notification-group--list-display: grid;
   --kicl--components--notification-group--list-flex-direction: row;
   --kicl--components--notification-group--list-pointer-events: none;
   --kicl--components--notification-group--narrow: 0.04;
+  --kicl--components--notification-group--leave-duration: var(
+    --kicl-transition-duration-dismissal-medium
+  );
   --kicl--components--notification-group--saturation: 0.4;
 }
 
@@ -57,10 +65,10 @@ $peek: var(--kicl-gutter-narrower);
   padding: 0;
   pointer-events: none;
   transition:
-    display var(--kicl-transition-duration-fast) allow-discrete,
-    opacity var(--kicl-transition-duration-fast),
-    overlay var(--kicl-transition-duration-fast) allow-discrete,
-    translate var(--kicl-transition-duration-fast);
+    display $enter allow-discrete,
+    opacity $enter,
+    overlay $enter allow-discrete,
+    translate $enter;
   translate: 0 0;
 
   &--inline-start {
@@ -84,6 +92,10 @@ $peek: var(--kicl-gutter-narrower);
   &:not(:popover-open) {
     display: none;
     opacity: 0;
+    transition-duration: var(
+      --kicl--components--notification-group--leave-duration
+    );
+    transition-timing-function: var(--kicl-ease-in);
     translate: 0 calc(-1 * #{$direction} * #{$peek});
   }
 

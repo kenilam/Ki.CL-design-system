@@ -1,3 +1,5 @@
+$leave: var(--kicl--components--popover--leave-duration) var(--kicl-ease-in);
+
 :root,
 .kicl--theme--light,
 .kicl--theme--dark {
@@ -10,6 +12,12 @@
   --kicl--components--popover--back: calc(var(--kicl-gutter-narrower) * -1);
   --kicl--components--popover--border-radius: var(--kicl-size-half);
   --kicl--components--popover--enter: 0 var(--kicl--components--popover--back);
+  --kicl--components--popover--enter-duration: var(
+    --kicl-transition-duration-faster
+  );
+  --kicl--components--popover--leave-duration: var(
+    --kicl-transition-duration-dismissal-medium
+  );
   --kicl--components--popover--inset: var(--kicl-gutter);
   --kicl--components--popover--offset: var(--kicl-gutter-narrow);
   --kicl--components--popover--padding: var(--kicl-gutter-narrow);
@@ -57,10 +65,10 @@
   // transition instead of switching them on the first frame.
   opacity: 0;
   transition:
-    opacity var(--kicl-transition-duration-fast),
-    translate var(--kicl-transition-duration-fast),
-    display var(--kicl-transition-duration-fast) allow-discrete,
-    overlay var(--kicl-transition-duration-fast) allow-discrete;
+    opacity $leave,
+    translate $leave,
+    display $leave allow-discrete,
+    overlay $leave allow-discrete;
   translate: var(--kicl--components--popover--enter);
 
   &:not(:popover-open) {
@@ -69,6 +77,8 @@
 
   &:popover-open {
     opacity: 1;
+    transition-duration: var(--kicl--components--popover--enter-duration);
+    transition-timing-function: var(--kicl-ease-out);
     translate: 0 0;
 
     @starting-style {

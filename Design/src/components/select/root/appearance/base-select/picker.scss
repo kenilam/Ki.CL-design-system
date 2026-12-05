@@ -1,5 +1,13 @@
+$leave: var(--kicl--components--select--leave-duration) var(--kicl-ease-in);
+
 :root {
   --kicl--components--select--content-max-block-size: 16rem;
+  --kicl--components--select--enter-duration: var(
+    --kicl-transition-duration-fastest
+  );
+  --kicl--components--select--leave-duration: var(
+    --kicl-transition-duration-dismissal-high
+  );
 }
 
 // Margins go on both sides because CSS can't tell which side the browser
@@ -23,10 +31,10 @@
   scroll-snap-type: block mandatory;
   scrollbar-width: none;
   transition:
-    margin var(--kicl-transition-duration-fast),
-    opacity var(--kicl-transition-duration-fast),
-    display var(--kicl-transition-duration-fast) allow-discrete,
-    overlay var(--kicl-transition-duration-fast) allow-discrete;
+    margin $leave,
+    opacity $leave,
+    display $leave allow-discrete,
+    overlay $leave allow-discrete;
 
   @include box-shadow-overlay;
 }
@@ -35,6 +43,8 @@
   margin-block: var(--kicl--components--select--picker-margin-block);
   margin-inline: var(--kicl--components--select--picker-margin-inline);
   opacity: 1;
+  transition-duration: var(--kicl--components--select--enter-duration);
+  transition-timing-function: var(--kicl-ease-out);
 
   @starting-style {
     margin: 0;

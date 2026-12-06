@@ -64,4 +64,8 @@
       scroll-behavior: auto;
     }
   }
+
+  &--collapsed {
+    --kicl--components--segmented--options--grid-auto-columns: max-content;
+  }
 }

@@ -23,6 +23,7 @@ const Presets: React.FunctionComponent = () => {
     <Segmented
       className='kicl-justify-self-start'
       collapse='popover'
+      collapsed
       onValueChange={pick}
       value={chosen}
     >

@@ -13,11 +13,6 @@
     );
   }
 
-  &:has(&__control:focus-visible) {
-    outline: var(--kicl-outline-width) dashed var(--kicl-outline-color);
-    outline-offset: var(--kicl-size-1px);
-  }
-
   &:has([aria-invalid='true'], :user-invalid) {
     --kicl-outline-color: var(--kicl-color-error);
     --kicl--components--input-group--border-color: var(

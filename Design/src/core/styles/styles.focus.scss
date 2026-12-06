@@ -1,6 +1,12 @@
+@property --kicl-outline-style {
+  syntax: 'none | dashed';
+  inherits: false;
+  initial-value: dashed;
+}
+
 :root {
   --kicl-outline-color: var(--kicl-color-grey-700);
-  --kicl-outline-style: none;
+  --kicl-outline-offset: var(--kicl-size-1px);
   --kicl-outline-width: var(--kicl-size-1px);
 }
 
@@ -12,26 +18,41 @@
   --kicl-outline-color: var(--kicl-color-black);
 }
 
-// Only script focuses these (`#main` after a route change), so they don't need
-// a focus ring.
-[tabindex='-1']:focus {
-  outline: none;
+:is(
+  a,
+  button,
+  dialog,
+  input,
+  option,
+  select,
+  summary,
+  textarea,
+  video
+):focus-visible,
+.kicl-overflow-auto:focus-visible,
+.kicl-overflow-scroll:focus-visible,
+.kicl-overflow-x-auto:focus-visible,
+.kicl-overflow-x-scroll:focus-visible,
+.kicl-overflow-y-auto:focus-visible,
+.kicl-overflow-y-scroll:focus-visible,
+.kicl--components--popover__content:focus-visible,
+.kicl--components--input-group:has(
+  .kicl--components--input-group__control:focus-visible
+),
+.kicl--components--input--file:has(input:focus-visible),
+.kicl--components--segmented__item:has(:focus-visible),
+.kicl--components--segmented__options:has(:checked:focus-visible)::before,
+.kicl--components--select:has(
+  > .kicl--components--select__control:focus-visible
+),
+input[type='range']:focus-visible::-webkit-slider-thumb,
+input[type='range']:focus-visible::-moz-range-thumb,
+input[type='date' i]::-webkit-calendar-picker-indicator:focus {
+  outline: var(--kicl-outline-width) var(--kicl-outline-style, dashed)
+    var(--kicl-outline-color);
+  outline-offset: var(--kicl-outline-offset);
 }
 
-a,
-textarea,
-select,
-option,
-input,
-button,
-summary,
-video {
-  outline-color: var(--kicl-outline-color);
-  outline-style: var(--kicl-outline-style);
-  outline-offset: var(--kicl-size-1px);
-  outline-width: var(--kicl-outline-width);
-
-  &:focus-visible {
-    --kicl-outline-style: dashed;
-  }
+[tabindex='-1']:focus {
+  outline: none;
 }

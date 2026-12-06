@@ -45,16 +45,5 @@ input {
   @at-root .kicl--theme--dark
   &[type='date' i]::-webkit-calendar-picker-indicator {
     filter: invert(1);
-    outline-color: var(--kicl-outline-color);
-    outline-style: var(--kicl-outline-style);
-    outline-width: var(--kicl-outline-width);
-
-    &:not(:focus) {
-      --kicl-outline-style: none;
-    }
-
-    &:focus {
-      --kicl-outline-style: dashed;
-    }
   }
 }

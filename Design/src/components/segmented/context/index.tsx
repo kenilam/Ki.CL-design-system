@@ -5,7 +5,6 @@ import type { SegmentedProps } from 'design/components/segmented/spec';
 
 // Partials
 import { Choice } from './choice';
-import { Popover } from './popover';
 import { useGroup } from './use-group';
 
 type Props = React.PropsWithChildren<
@@ -50,7 +49,7 @@ const Provider: React.FunctionComponent<Props> = ({
         onValueChange={onValueChange}
         value={value}
       >
-        <Popover collapse={props.collapse}>{children}</Popover>
+        {children}
       </Choice>
     </SegmentedContext.Provider>
   );

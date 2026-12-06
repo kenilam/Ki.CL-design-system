@@ -15,15 +15,14 @@ import { useSegmented } from 'design/components/segmented/context';
 // Partials
 import { SegmentedLegend } from './legend';
 import { SegmentedOptions } from './options';
-import { SegmentedPanel } from './panel';
-import { SegmentedTrigger } from './trigger';
+import { SegmentedSelect } from './select';
 import { useClassName } from './use-class-name';
 
 type Props = Pick<SegmentedProps, 'className'> &
   Omit<React.ComponentProps<'fieldset'>, 'defaultValue' | 'onChange'>;
 
 const Root: React.FunctionComponent<Props> = ({ className, ref, ...rest }) => {
-  const { disabled, fieldsetRef, hasLegend, isPanel, isPopover } =
+  const { disabled, fieldsetRef, hasLegend, isPopover, isSelect } =
     useSegmented();
 
   return (
@@ -38,16 +37,7 @@ const Root: React.FunctionComponent<Props> = ({ className, ref, ...rest }) => {
         {...rest}
       >
         <SegmentedLegend />
-        {isPanel ? (
-          <>
-            <SegmentedTrigger />
-            <SegmentedPanel>
-              <SegmentedOptions />
-            </SegmentedPanel>
-          </>
-        ) : (
-          <SegmentedOptions />
-        )}
+        {isSelect ? <SegmentedSelect /> : <SegmentedOptions />}
       </fieldset>
     </Layout>
   );

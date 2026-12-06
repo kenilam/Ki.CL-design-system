@@ -13,10 +13,20 @@ $leave: var(--kicl--components--select--leave-duration) var(--kicl-ease-in);
 // Margins go on both sides because CSS can't tell which side the browser
 // placed the picker on.
 .kicl--components--select::picker(select) {
-  background-color: var(--kicl--components--select--background-color);
-  border: var(--kicl--components--select--border-width) solid
-    var(--kicl-surface-border-color);
+  background-color: var(
+    --kicl--components--select--picker-background-color,
+    var(--kicl--components--select--background-color)
+  );
+  border-color: var(
+    --kicl--components--select--picker-border-color,
+    var(--kicl-surface-border-color)
+  );
   border-radius: var(--kicl--components--popover--border-radius);
+  border-style: solid;
+  border-width: var(
+    --kicl--components--select--picker-border-width,
+    var(--kicl--components--select--border-width)
+  );
   color: var(--kicl--components--select--color, var(--kicl-body-color));
   margin: 0;
   max-block-size: var(--kicl--components--select--content-max-block-size);

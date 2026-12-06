@@ -32,8 +32,8 @@ const useGroup = (props: Props, options: SegmentedProps['children']) => {
     fieldsetRef,
     hasLegend: legendOf(options).legend !== null,
     id,
-    isPanel: isPopover && (Boolean(props.collapsed) || !fits),
     isPopover,
+    isSelect: isPopover && (Boolean(props.collapsed) || !fits),
     legendId: `${id}__legend`,
     optionsRef,
   };

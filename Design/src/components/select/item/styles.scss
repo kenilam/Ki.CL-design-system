@@ -1,11 +1,16 @@
 :root {
+  --kicl--components--select--item-checkmark-display: block;
   --kicl--components--select--item-checkmark-margin-inline-start: auto;
+  --kicl--components--select--item-gap: var(--kicl-gutter-narrower);
+  --kicl--components--select--item-highlight: var(--kicl-color-neutral-a16);
   --kicl--components--select--item-justify-content: normal;
+  --kicl--components--select--item-padding-block: var(--kicl-gutter-narrow);
   --kicl--components--select--item-spacer-display: none;
 }
 
 .kicl--components--select__item {
   justify-content: var(--kicl--components--select--item-justify-content);
+  padding-block: var(--kicl--components--select--item-padding-block);
   scroll-snap-align: start;
 
   @supports (animation-timeline: view()) {
@@ -19,12 +24,12 @@
   }
 
   & + & {
-    margin-block-start: var(--kicl-gutter-narrower);
+    margin-block-start: var(--kicl--components--select--item-gap);
   }
 
   &:hover:not(:disabled),
   &:focus-visible {
-    background: var(--kicl-color-neutral-a16);
+    background: var(--kicl--components--select--item-highlight);
   }
 
   &::before {
@@ -38,6 +43,7 @@
     background-color: currentcolor;
     block-size: var(--kicl-size);
     content: '';
+    display: var(--kicl--components--select--item-checkmark-display);
     inline-size: var(--kicl-size);
     margin-inline-start: var(
       --kicl--components--select--item-checkmark-margin-inline-start

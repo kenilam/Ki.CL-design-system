@@ -11,6 +11,7 @@ const POPOVER = { collapse: 'popover' };
 
 export const COLLAPSE_CONTROLS = {
   collapse: { options: ['scroll', 'popover'], default: 'scroll', live: true },
+  collapsed: { options: 'boolean', when: POPOVER, live: true },
   placement: { options: POPOVER_PLACEMENTS, when: POPOVER, live: true },
   variant: {
     options: POPOVER_VARIANTS,

@@ -21,6 +21,7 @@ const Choice: React.FunctionComponent<Props> = ({ name }) => {
   return (
     <Segmented
       collapse='popover'
+      collapsed
       onValueChange={(value) => {
         const option =
           options.find((option) => {

@@ -1,10 +1,10 @@
 import type React from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-type Props = { isPopover: boolean; options: React.ReactNode };
+type Props = { measures: boolean; options: React.ReactNode };
 
 // The row isn't drawn while the popover shows, so the control keeps how far it ran past its parent and tries the row again once the parent has grown by that much or the options' words change.
-const useFit = ({ isPopover, options }: Props) => {
+const useFit = ({ measures, options }: Props) => {
   const [fits, setFits] = useState(true);
   const fieldsetRef = useRef<HTMLFieldSetElement>(null);
   const optionsRef = useRef<HTMLDivElement>(null);
@@ -35,7 +35,7 @@ const useFit = ({ isPopover, options }: Props) => {
   useLayoutEffect(() => {
     const text = optionsRef.current?.textContent;
 
-    if (!isPopover || text === undefined) {
+    if (!measures || text === undefined) {
       return;
     }
 
@@ -48,13 +48,13 @@ const useFit = ({ isPopover, options }: Props) => {
     if (text !== shortRef.current.text) {
       setFits(true);
     }
-  }, [fits, isPopover, options]);
+  }, [fits, measures, options]);
 
   useEffect(() => {
     const row = optionsRef.current;
     const parent = fieldsetRef.current?.parentElement;
 
-    if (!isPopover || !row || !parent) {
+    if (!measures || !row || !parent) {
       return;
     }
 
@@ -75,7 +75,7 @@ const useFit = ({ isPopover, options }: Props) => {
     return () => {
       observer.disconnect();
     };
-  }, [fits, isPopover]);
+  }, [fits, measures]);
 
   return { fieldsetRef, fits, optionsRef };
 };

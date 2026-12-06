@@ -12,6 +12,7 @@ type Props = Pick<
   | 'aria-label'
   | 'block'
   | 'collapse'
+  | 'collapsed'
   | 'disabled'
   | 'placement'
   | 'variant'
@@ -20,7 +21,10 @@ type Props = Pick<
 const useGroup = (props: Props, options: SegmentedProps['children']) => {
   const id = useId();
   const isPopover = props.collapse === 'popover';
-  const { fieldsetRef, fits, optionsRef } = useFit({ isPopover, options });
+  const { fieldsetRef, fits, optionsRef } = useFit({
+    measures: isPopover && !props.collapsed,
+    options,
+  });
 
   return {
     ...props,
@@ -28,7 +32,7 @@ const useGroup = (props: Props, options: SegmentedProps['children']) => {
     fieldsetRef,
     hasLegend: legendOf(options).legend !== null,
     id,
-    isPanel: isPopover && !fits,
+    isPanel: isPopover && (Boolean(props.collapsed) || !fits),
     isPopover,
     legendId: `${id}__legend`,
     optionsRef,

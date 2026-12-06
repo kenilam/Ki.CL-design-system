@@ -21,11 +21,13 @@ export type SegmentedProps = Omit<
          * the rest in a popover. Until then they share the row.
          */
         collapse?: 'scroll';
+        collapsed?: never;
         placement?: never;
         variant?: never;
       }
     | {
         collapse: 'popover';
+        collapsed?: boolean;
         placement?: PopoverPlacement;
         variant?: PopoverVariant;
       }

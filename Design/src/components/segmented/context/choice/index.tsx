@@ -41,8 +41,6 @@ const Choice: React.FunctionComponent<Props> = ({
 
           pointer.current = false;
           setChosen(next);
-
-          // The panel stays open on a pick: the reader may want another.
           onValueChange?.(next, details);
         },
         value,

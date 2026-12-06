@@ -21,7 +21,6 @@ const SelectItem = React.forwardRef<HTMLOptionElement, SelectItemProps>(
         className={classNames(
           CLASS_NAME,
           'kicl-border-radius-sm',
-          'kicl-padding-block-narrow',
           'kicl-padding-inline',
           className
         )}

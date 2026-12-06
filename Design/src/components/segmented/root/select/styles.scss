@@ -1,0 +1,54 @@
+.kicl--components--segmented__select {
+  --kicl--components--select--background-color: transparent;
+  --kicl--components--select--border-width: var(--kicl-size-hair);
+  --kicl--components--select--item-checkmark-display: none;
+  --kicl--components--select--item-gap: 0;
+  --kicl--components--select--item-highlight: transparent;
+  --kicl--components--select--item-padding-block: var(--kicl-gutter-narrower);
+  --kicl--components--select--padding-block: calc(
+    var(--kicl-gutter-narrow) * 0.625
+  );
+  --kicl--components--select--padding-inline: calc(var(--kicl-gutter) * 0.625);
+  --kicl--components--select--picker-background-color: var(
+    --kicl-surface-color
+  );
+  --kicl--components--select--picker-border-width: var(--kicl-size-1px);
+
+  &--variant--secondary {
+    --kicl--components--select--picker-background-color: var(
+      --kicl-surface-glass-color
+    );
+  }
+
+  &--variant--tertiary {
+    --kicl--components--select--picker-background-color: color-mix(
+      in srgb,
+      var(--kicl-surface-glass-color) 50%,
+      transparent
+    );
+    --kicl--components--select--picker-border-color: transparent;
+  }
+
+  &--variant--secondary::picker(select),
+  &--variant--tertiary::picker(select) {
+    backdrop-filter: var(--kicl-backdrop-blur);
+  }
+
+  &__value {
+    --kicl--components--select--value-opacity: 1;
+  }
+
+  &__item {
+    color: var(--kicl-color-neutral-64);
+    transition: color var(--kicl-transition-duration-fast);
+
+    &:hover,
+    &:checked {
+      color: var(--kicl-body-color);
+    }
+
+    &:checked {
+      background-color: var(--kicl--components--segmented--thumb);
+    }
+  }
+}

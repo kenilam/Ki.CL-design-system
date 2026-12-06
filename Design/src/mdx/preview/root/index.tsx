@@ -16,13 +16,15 @@ const Root: React.FunctionComponent = () => {
   const { preset } = usePreviewContext();
 
   return (
-    <Card gap='normal' is='section' key={preset.props.name} variant='tertiary'>
+    <Card gap='normal' is='section' variant='tertiary'>
       <Presets />
-      <Description />
-      <Figure />
-      <Controls />
-      <Snippet />
-      <Output />
+      <React.Fragment key={preset.props.name}>
+        <Description />
+        <Figure />
+        <Controls />
+        <Snippet />
+        <Output />
+      </React.Fragment>
     </Card>
   );
 };

@@ -10,12 +10,12 @@ import { useSegmented } from 'design/components/segmented/context';
 const CLASS_NAME = 'kicl--components--segmented';
 
 const useClassName = (className: SegmentedProps['className']) => {
-  const { block, hasLegend, isPanel } = useSegmented();
+  const { block, hasLegend, isSelect } = useSegmented();
 
   return classNames(
     CLASS_NAME,
     hasLegend ? `${CLASS_NAME}--with-legend` : null,
-    isPanel ? `${CLASS_NAME}--popover` : null,
+    isSelect ? `${CLASS_NAME}--popover` : null,
     block ? 'kicl-border-radius-sm' : 'kicl-border-radius-md',
     'kicl-position-relative',
     className

@@ -2,6 +2,7 @@ import { ErrorElement } from './error-element';
 import {
   HttpStatus,
   Status204,
+  Status401,
   Status403,
   Status404,
   Status410,
@@ -14,6 +15,7 @@ export {
   ErrorElement,
   HttpStatus,
   Status204,
+  Status401,
   Status403,
   Status404,
   Status410,

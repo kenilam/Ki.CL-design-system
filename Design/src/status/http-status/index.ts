@@ -1,4 +1,5 @@
 import { Status204 } from './status-204';
+import { Status401 } from './status-401';
 import { Status403 } from './status-403';
 import { Status404 } from './status-404';
 import { Status410 } from './status-410';
@@ -18,6 +19,7 @@ const HttpStatus = {
 
 export {
   Status204,
+  Status401,
   Status403,
   Status404,
   Status410,

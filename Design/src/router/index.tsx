@@ -10,9 +10,7 @@ import {
   NavigateProps,
   Outlet,
   PathMatch,
-  Route,
   RouterProvider,
-  Routes,
   ScrollRestoration,
   ScrollRestorationProps,
   createBrowserRouter,
@@ -33,8 +31,15 @@ import {
 // Hooks
 import { useCloseOnNavigate } from './use-close-on-navigate';
 
+// Partials
+import { protect } from './protect';
+import { Route, type RouteProps } from './route';
+import { Routes } from './routes';
+
 const Router: React.FunctionComponent<PropsWithChildren> = ({ children }) => {
-  const router = createBrowserRouter(createRoutesFromElements(children));
+  const router = createBrowserRouter(
+    createRoutesFromElements(protect(children))
+  );
 
   return (
     <>
@@ -68,5 +73,6 @@ export {
   type NavLinkProps,
   type NavigateProps,
   type PathMatch,
+  type RouteProps,
   type ScrollRestorationProps,
 };

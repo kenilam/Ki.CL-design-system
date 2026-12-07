@@ -1,14 +1,18 @@
 import { Preset as Basic } from './basic';
 import { Preset as WithATitle } from './with-a-title';
 import { Preset as OnlyALevel } from './only-a-level';
+import { Preset as InADialog } from './in-a-dialog';
 import { CONTROLS } from './controls';
 
 <Text><Copy id='status_intro' /></Text>
+
+<Text><Copy id='status_placement' /></Text>
 
 <Preview controls={CONTROLS} replay>
   {Basic}
   {WithATitle}
   {OnlyALevel}
+  {InADialog}
 </Preview>
 
 <Text><Copy id='status_part_2' /></Text>

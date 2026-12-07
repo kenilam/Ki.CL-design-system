@@ -31,8 +31,8 @@ The remote's manifest is at `http://localhost:3200/client/mf-manifest.json`, whi
 | `design/helper` | `readColor`, `mergeRefs`, `CSSUnit` and `truncateText` |
 | `design/hooks` | `useResponsive`, `useResizeObserver`, `useClipboard`, `useNow` |
 | `design/icons` | `Company`, `Logo`, `Menu` and the `IconType` type |
-| `design/router` | The `Router`, `useCloseOnNavigate` and the `react-router-dom` APIs the site uses |
-| `design/status` | The HTTP status pages and the route `ErrorElement` |
+| `design/router` | The `Router`, and `Route` and `Routes`, where a `protectedBy` check guards a route; `useCloseOnNavigate` and the `react-router-dom` APIs the site uses |
+| `design/status` | The HTTP status pages, `Status401` for a route its check refused, and the route `ErrorElement` |
 | `design/widgets` | `Background`, `GlobalHeader`, `SiteLogo` and `ThemeToggle` |
 
 All the CSS goes out as one stylesheet (`bundleAllCSS`). It loads with whichever module the host imports first. The Chinese, Japanese and Korean font sheets are the exception: `core/styles/font.languages.ts` imports them with `?url` and adds one only when `<html lang>` needs it. `@module-federation/vite` lists every `.css` file in the build as a stylesheet of every expose ([#1605](https://github.com/module-federation/vite/issues/1605)), so a Yarn patch in `.yarn/patches` leaves `?url` stylesheets out of the manifest and the remote entry. Drop the patch once a release fixes it.

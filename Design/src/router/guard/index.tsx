@@ -19,14 +19,11 @@ const Guard: React.FunctionComponent<
     return <Spinner in />;
   }
 
-  return (
-    <>
-      {children}
-      {check.state === 'refused' ? (
-        <Refused {...check.refusal} onRetry={onRetry} />
-      ) : null}
-    </>
-  );
+  if (check.state === 'refused') {
+    return <Refused {...check.refusal} onRetry={onRetry} />;
+  }
+
+  return children;
 };
 
 export { Guard };

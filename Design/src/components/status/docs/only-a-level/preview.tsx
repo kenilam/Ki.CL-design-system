@@ -6,7 +6,7 @@ import type { Props } from 'design/components/status/docs/controls';
 
 const Preview: React.FC<Props> = (props) => {
   return (
-    <Card is='section' size='fit'>
+    <Card is='section' size={6}>
       <Status level='warning' {...props} />
     </Card>
   );

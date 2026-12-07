@@ -12,7 +12,7 @@ export const CONTROLS = {
     options: PROPERTIES,
     default: 'slide-from-bottom',
   },
-  in: { options: 'boolean', live: true },
+  in: { options: 'boolean', default: true, live: true },
 } as const satisfies ControlsSpec;
 
 export const TITLE_CONTROLS = {

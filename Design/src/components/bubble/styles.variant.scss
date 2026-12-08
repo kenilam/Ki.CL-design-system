@@ -21,7 +21,7 @@
     );
     --kicl--components--bubble--border-color: transparent;
     --kicl--components--bubble--color: var(
-      --kicl--components--bubble--tone-secondary
+      --kicl--components--bubble--tone-ink
     );
     --kicl--components--bubble--hover: var(--kicl-color-neutral-a8);
     --kicl--components--bubble--max-inline-size: 80%;
@@ -35,7 +35,7 @@
       transparent
     );
     --kicl--components--bubble--border-color: transparent;
-    --kicl--components--bubble--color: var(--kicl--components--bubble--tone);
+    --kicl--components--bubble--color: var(--kicl--components--bubble--tone-ink);
     --kicl--components--bubble--hover: var(--kicl-color-neutral-a8);
     --kicl--components--bubble--max-inline-size: 100%;
   }
@@ -47,7 +47,7 @@
       --kicl--components--bubble--tone-ghost
     );
     --kicl--components--bubble--color: var(
-      --kicl--components--bubble--tone-ghost
+      --kicl--components--bubble--tone-ink
     );
     --kicl--components--bubble--hover: var(--kicl-color-neutral-a8);
     --kicl--components--bubble--max-inline-size: 80%;

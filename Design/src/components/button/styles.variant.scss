@@ -10,7 +10,7 @@
   }
 
   &--secondary {
-    --kicl-body-color: var(--kicl--components--button--tone-secondary);
+    --kicl-body-color: var(--kicl--components--button--tone-ink);
     --kicl--components--button--background-color: color-mix(
       in srgb,
       var(--kicl--components--button--tone-secondary) 10%,
@@ -20,7 +20,7 @@
   }
 
   &--tertiary {
-    --kicl-body-color: var(--kicl--components--button--tone);
+    --kicl-body-color: var(--kicl--components--button--tone-ink);
     --kicl--components--button--background-color: color-mix(
       in srgb,
       var(--kicl--components--button--tone-tertiary) 2%,
@@ -30,7 +30,7 @@
   }
 
   &--ghost {
-    --kicl-body-color: var(--kicl--components--button--tone-ghost);
+    --kicl-body-color: var(--kicl--components--button--tone-ink);
     --kicl--components--button--background-color: transparent;
     --kicl--components--button--border-color: var(
       --kicl--components--button--tone-ghost

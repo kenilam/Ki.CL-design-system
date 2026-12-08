@@ -71,7 +71,7 @@
     );
     --kicl--components--badge--border-color: transparent;
     --kicl--components--badge--color: var(
-      --kicl--components--badge--tone-secondary
+      --kicl--components--badge--tone-ink
     );
   }
 
@@ -81,7 +81,7 @@
       --kicl--components--badge--tone-ghost
     );
     --kicl--components--badge--color: var(
-      --kicl--components--badge--tone-ghost
+      --kicl--components--badge--tone-ink
     );
   }
 }

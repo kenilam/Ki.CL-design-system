@@ -67,7 +67,9 @@ $levels: (
   'warning': null,
 );
 
-// `ink` is for text on a tinted fill.
+// `ink` is a level's text: dark enough in light, and light enough in dark, to
+// read at 4.5:1 on the page and on a tinted fill, which the level's own tone
+// isn't.
 $level-steps: (
   'secondary': 600,
   'tertiary': 700,

@@ -1,6 +1,6 @@
 // Libraries
 import type { TFunction } from 'i18next';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 
 import { useClipboard } from './use-clipboard';
 import { useClosedBy } from './use-closed-by';
@@ -21,6 +21,7 @@ export {
   LIGHT_THEME_CLASS_NAME,
   type TFunction,
   type Theme,
+  Trans,
   useClipboard,
   useClosedBy,
   useInView,

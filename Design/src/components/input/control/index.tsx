@@ -23,6 +23,7 @@ const Control: React.FunctionComponent<Props> = ({
   ref,
   style,
   type = 'text',
+  unstyled,
   ...rest
 }) => {
   const control = useFormItemControl(rest);
@@ -36,6 +37,7 @@ const Control: React.FunctionComponent<Props> = ({
         'kicl-font-size-small',
         'kicl-overflow-hidden',
         'kicl-text-nowrap',
+        { [`${CLASS_NAME}--unstyled`]: unstyled },
         className
       )}
       style={style}

@@ -1,6 +1,10 @@
 import type { ComponentPropsWithoutRef } from 'react';
 
-import type { ButtonBlockProps, ButtonLookProps } from 'design/components';
+import type {
+  ButtonBlockProps,
+  ButtonLookProps,
+  LayoutProps,
+} from 'design/components';
 import type { ButtonProps } from 'design/components/button';
 import type { PolymorphicIsProps } from 'design/components/polymorphic';
 import type { Variant } from 'design/components/spec';
@@ -13,7 +17,7 @@ export type InputGroupIs = 'fieldset' | 'label';
 
 export type InputGroupProps = PolymorphicIsProps<
   InputGroupIs,
-  object,
+  Pick<LayoutProps, 'wrap'>,
   'fieldset'
 >;
 

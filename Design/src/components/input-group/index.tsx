@@ -22,11 +22,17 @@ import { InputGroupInput } from './input';
 import { InputGroupTextarea } from './textarea';
 
 const InputGroup = React.forwardRef<HTMLElement, InputGroupProps>(
-  ({ children, className, is = 'fieldset', ...rest }, ref) => {
+  ({ children, className, is = 'fieldset', wrap, ...rest }, ref) => {
     const Component = is as InputGroupIs;
 
     return (
-      <Layout alignItems='center' display='flex' gap='narrow' ref={ref}>
+      <Layout
+        alignItems='center'
+        display='flex'
+        gap='narrow'
+        ref={ref}
+        wrap={wrap}
+      >
         <Component
           {...(rest as React.HTMLAttributes<HTMLElement>)}
           className={classNames(

@@ -273,6 +273,8 @@
   "input_group_preset_a_textarea_name": "A textarea",
   "input_group_preset_basic": "An icon, the field and a button that acts on it. A button can’t sit in a label, so the group is a fieldset, and disabling it disables both.",
   "input_group_preset_basic_name": "Basic",
+  "input_group_preset_with_tags": "For a field that collects tags, like the filters on a search. The tags run onto more lines as they add up, so there’s always room to type.",
+  "input_group_preset_with_tags_name": "With tags",
   "input_intro": "A single-line text field. `label` puts its name above it and `description` a hint below. `before` and `after` put an icon or a short text, like a prefix or a unit, inside its border. A field with a button is an `InputGroup`. The email, password, search, copy and file inputs are ready-made versions of both. `RangeInput` is a slider.",
   "input_preset_basic": "What the user sees before typing. The placeholder hints at what to enter.",
   "input_preset_basic_name": "Basic",

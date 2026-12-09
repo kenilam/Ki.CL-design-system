@@ -70,6 +70,11 @@
     flex: 1 1 0;
     min-inline-size: 0;
 
+    // Room for a word before it runs onto a line of its own.
+    .kicl-layout--wrap > & {
+      min-inline-size: min(100%, var(--kicl-columns-1));
+    }
+
     &:focus-visible {
       --kicl-outline-style: none;
     }

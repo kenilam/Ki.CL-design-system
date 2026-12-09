@@ -563,7 +563,7 @@ __metadata:
     glob: "npm:11.1.0"
     i18next: "npm:26.4.3"
     include-media: "npm:2.0.0"
-    marked: "npm:18.1.0"
+    marked: "npm:18.4.1"
     normalize.css: "npm:8.0.1"
     prism-react-renderer: "npm:^2.4.1"
     react: "npm:19.3.1"
@@ -3279,12 +3279,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"marked@npm:18.1.0":
-  version: 18.1.0
-  resolution: "marked@npm:18.1.0"
+"marked@npm:18.4.1":
+  version: 18.4.1
+  resolution: "marked@npm:18.4.1"
   bin:
     marked: bin/marked.js
-  checksum: 10c0/6022a30a15d25fe0eb2958f84ebb45518290e512b61afbf9a0b9452297b30cb5f1af8289fc0057a83fa8232e6115d902d85546aba5036063a97f93be88f4df70
+  checksum: 10c0/83952c7edf1c3673e314cecdada4f63953053afcc50fee1f55cddb1afabb03f73b8d4b5ae61dbbc19c40fd80023abdb78d6a22a1565fc87432356c0928d19c1a
   languageName: node
   linkType: hard
 

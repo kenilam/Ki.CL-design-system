@@ -25,7 +25,8 @@ const Avatar: React.FunctionComponent = () => {
       className={classNames(
         `${CLASS_NAME}__avatar`,
         'kicl-aspect-ratio-square',
-        'kicl-display-grid'
+        'kicl-display-grid',
+        'kicl-inline-size-xxs'
       )}
     >
       {avatar}

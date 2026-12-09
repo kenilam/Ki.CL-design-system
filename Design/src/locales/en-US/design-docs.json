@@ -294,6 +294,8 @@
   "input_preset_search_name": "Search",
   "input_preset_seek": "For moving through a track or a video. The time played and the full length sit on either side of the slider, and a screen reader hears both.",
   "input_preset_seek_name": "Seek",
+  "input_preset_unstyled": "For a value edited in place, like a count on a tag. The field has no box of its own and grows with what’s typed.",
+  "input_preset_unstyled_name": "Unstyled",
   "input_preset_slider": "For a value picked along a range, like a volume or a playback position.",
   "input_preset_slider_name": "Slider",
   "input_preset_vertical_slider": "For a slider in a narrow space, like a volume control in a popover. The lowest value is at the bottom.",

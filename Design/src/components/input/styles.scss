@@ -57,4 +57,24 @@
   &:user-invalid {
     border-color: var(--kicl-color-error);
   }
+
+  // Doubled so it outweighs `[readonly]` above.
+  &#{&}--unstyled {
+    --kicl--components--input--background-color: transparent;
+    --kicl--components--input--border-radius: 0;
+    --kicl--components--input--border-width: 0;
+    --kicl--components--input--color: currentcolor;
+    --kicl--components--input--padding-block: 0;
+    --kicl--components--input--padding-inline: 0;
+
+    appearance: textfield;
+    field-sizing: content;
+    inline-size: auto;
+    min-inline-size: 1ch;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+    }
+  }
 }

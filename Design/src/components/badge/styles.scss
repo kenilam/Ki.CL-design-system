@@ -43,6 +43,14 @@
     inline-size: 1em;
   }
 
+  > :not(svg) {
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   // An icon alone is a circle. Text arrives wrapped in a span, so an svg as the only child means no text.
   &:has(> svg):not(:has(> :not(svg))) {
     --kicl--components--badge--padding-inline: var(

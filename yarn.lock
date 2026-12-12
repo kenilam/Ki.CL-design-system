@@ -329,80 +329,80 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource-variable/inter@npm:5.3.0":
-  version: 5.3.0
-  resolution: "@fontsource-variable/inter@npm:5.3.0"
-  checksum: 10c0/46fbe41e8482a718f99634c8254346c6081d615415059be12e177224c903d688199125967825e75d4b8122668fd83f70880e11d4e02d08c20b503c65fe2a96d1
-  languageName: node
-  linkType: hard
-
-"@fontsource-variable/jetbrains-mono@npm:5.3.0":
-  version: 5.3.0
-  resolution: "@fontsource-variable/jetbrains-mono@npm:5.3.0"
-  checksum: 10c0/ba983321b530a56696b12390a377c79a962376a33359eeda37c9a2141450802e0b630e6c232d90aab0281179e623d01c77d1bc8059ce595fe865fbc6d6022ffb
-  languageName: node
-  linkType: hard
-
-"@fontsource-variable/noto-sans-arabic@npm:5.3.0":
-  version: 5.3.0
-  resolution: "@fontsource-variable/noto-sans-arabic@npm:5.3.0"
-  checksum: 10c0/13f6b40409e0d4f180a1fb73be22d6cba22da7d393c8f2dfc3149ace5c53ed59d179c3c17f3fef5117160bfb32b6ae8571522c6bf48cd531f3a31e6dc7fa0411
-  languageName: node
-  linkType: hard
-
-"@fontsource-variable/noto-sans-devanagari@npm:5.3.0":
-  version: 5.3.0
-  resolution: "@fontsource-variable/noto-sans-devanagari@npm:5.3.0"
-  checksum: 10c0/7a3569bdca5b7669aa078d7ddc74dbf2f31760b85ff7012773db5337015e166c7c372ee87491be7a9b6bf4e658c31d3efd0647a216937d2a3967868d0372e39d
-  languageName: node
-  linkType: hard
-
-"@fontsource-variable/noto-sans-hk@npm:5.3.1":
+"@fontsource-variable/inter@npm:5.3.1":
   version: 5.3.1
-  resolution: "@fontsource-variable/noto-sans-hk@npm:5.3.1"
-  checksum: 10c0/362c902b655c97001b3bc8bd5c6bdaee2a02b98ccc3552047e3bf30093c128206762f507f018956280aff9cba3c4f48b04e1cfbe7a6b836d7b8e7dc26c21187b
+  resolution: "@fontsource-variable/inter@npm:5.3.1"
+  checksum: 10c0/2a60ab350b2f0c7dad7efd85eafb8bfa9040dc090cb4c9bf09b5f2f3eea8298a5bf846fb8b7d9eb49ce8981eb42f543bfb629d6fd11ab0057b702bde5041e18a
   languageName: node
   linkType: hard
 
-"@fontsource-variable/noto-sans-jp@npm:5.3.1":
+"@fontsource-variable/jetbrains-mono@npm:5.3.1":
   version: 5.3.1
-  resolution: "@fontsource-variable/noto-sans-jp@npm:5.3.1"
-  checksum: 10c0/695254075273786900a3d170c2ff7a6d7a564d9ed00153def67814afafcfcea538986a47a34396fdec946715798d2d2592fa22b624f8c1648cb2baae369f5c78
+  resolution: "@fontsource-variable/jetbrains-mono@npm:5.3.1"
+  checksum: 10c0/e313eeae23b6d27a61305ed928c425e2d359517f73c2d2a8e391accc6d26b9a8ea29bdec69bebe1157ba7eba52e94bb71aac8f7dce620cde3eba059177a85bec
   languageName: node
   linkType: hard
 
-"@fontsource-variable/noto-sans-kr@npm:5.3.1":
+"@fontsource-variable/noto-sans-arabic@npm:5.3.1":
   version: 5.3.1
-  resolution: "@fontsource-variable/noto-sans-kr@npm:5.3.1"
-  checksum: 10c0/9cc61ea4fe83a26c287d250c270c0cca6092c8d120eda979605ef2c4a6226391fad225b3e4ae8b83b14b0fa50886702eac397d5ac4a967fb7d86d02e1f8f4d4f
+  resolution: "@fontsource-variable/noto-sans-arabic@npm:5.3.1"
+  checksum: 10c0/53ad80d26b517ff66e03bcca2e3bfea7537899bda05b118e2e211b4f72d8c5c80ef7afd9bd6855c6bbf98ebf7427feecc850a6188bf2c9d07132b8eb49b4197e
   languageName: node
   linkType: hard
 
-"@fontsource-variable/noto-sans-sc@npm:5.3.1":
+"@fontsource-variable/noto-sans-devanagari@npm:5.3.2":
+  version: 5.3.2
+  resolution: "@fontsource-variable/noto-sans-devanagari@npm:5.3.2"
+  checksum: 10c0/b122580d8699e2473973bc3c658d3c77e5ca4083f738cccd7164d562e044267db962427295906f781fde9d733f05bfc78fce19a8a239e5514b22c12a41133a28
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/noto-sans-hk@npm:5.3.2":
+  version: 5.3.2
+  resolution: "@fontsource-variable/noto-sans-hk@npm:5.3.2"
+  checksum: 10c0/1492ddac1c7eea1283dafd7591d80a7eda801d3476c304fd1fd5e00b93ba262e53e6214a7d768a26d002a335746cb688caa9affc7257a14213d97c6794f1fb1e
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/noto-sans-jp@npm:5.3.2":
+  version: 5.3.2
+  resolution: "@fontsource-variable/noto-sans-jp@npm:5.3.2"
+  checksum: 10c0/2e0f29d9ef63f44e23cf74bae2fd478b7a8cb3f3143568c269ac9fc58587dbfc9a18b8b1870f68d8ad8233bf903ea6d7acc58efe8b274e9794eb3c315ae68500
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/noto-sans-kr@npm:5.3.2":
+  version: 5.3.2
+  resolution: "@fontsource-variable/noto-sans-kr@npm:5.3.2"
+  checksum: 10c0/708f0693fc96473cd679f7602ee0ca4c321b9423d7e38ee049a7f50c5ff6a9010fe3d43876ff36a58cf5ab709acc561659fecf4ebbb9ed19aeb6174df11f9b4a
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/noto-sans-sc@npm:5.3.2":
+  version: 5.3.2
+  resolution: "@fontsource-variable/noto-sans-sc@npm:5.3.2"
+  checksum: 10c0/8d98156af2bc86d8f20680a97d37d6c4dbc879a558b6b03e497d92fd6d1e219bb57dbb71a6ecdd4b2607f8d7ec99b0f2cb9c0af1e79e252d1ea6f18cc3c76711
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/sometype-mono@npm:5.3.1":
   version: 5.3.1
-  resolution: "@fontsource-variable/noto-sans-sc@npm:5.3.1"
-  checksum: 10c0/5911690b2b43187a986783c0666bab074fd92815dc3fe845c99c1bf145d45a240fb8648ac50938750ba84f11795841a7bed15c8f9e66b76a32837c9cb28065ec
+  resolution: "@fontsource-variable/sometype-mono@npm:5.3.1"
+  checksum: 10c0/5770ef53d1c0b4dcf42b29af93d60a502546279828d272f883a8e7150b3b26884ad367bbf4b78b8e19f98d2d277762798787029824185058792e2043d066809e
   languageName: node
   linkType: hard
 
-"@fontsource-variable/sometype-mono@npm:5.3.0":
-  version: 5.3.0
-  resolution: "@fontsource-variable/sometype-mono@npm:5.3.0"
-  checksum: 10c0/e53d0789a2d855b1860e5d41a3d1263ea423477278c5c05cc80a54ae508830b1f290f12c590d64fd6213a13da1b7eef5038cf10d1d54c6448fecdaa48f201c22
+"@fontsource/barlow-semi-condensed@npm:5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource/barlow-semi-condensed@npm:5.3.1"
+  checksum: 10c0/ef487451e886c0e7211e46d2daa22d90c63873ca60140ef782003c4fa89f90af40136693a39d645cc18a3b3d0baf15949585e326f4f5ff879c45385b37b22a01
   languageName: node
   linkType: hard
 
-"@fontsource/barlow-semi-condensed@npm:5.3.0":
-  version: 5.3.0
-  resolution: "@fontsource/barlow-semi-condensed@npm:5.3.0"
-  checksum: 10c0/13a9473f53778df55c79ab42b1a58d59ce9a236a18812003594cd48a86f14332760381131d509c6be9ca9ce81177a9a2e9ed05631130dfe32baf2122eead7fe9
-  languageName: node
-  linkType: hard
-
-"@fontsource/barlow@npm:5.3.0":
-  version: 5.3.0
-  resolution: "@fontsource/barlow@npm:5.3.0"
-  checksum: 10c0/2efe5abb3dac2ef2eb3ae9a3fd5acdc6955daf85efc1b5439081003e2d67ea90d62aae1d54fd1dcf6fc0eccfc815174bb77e70120a4973c0142431827d0b9c6d
+"@fontsource/barlow@npm:5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource/barlow@npm:5.3.1"
+  checksum: 10c0/9d0727aad386d50ef865ff61bea40a2e2c2363032bb7c87a07cd88f93a843b170ba8c7467b60ee392483560f46b41dc3a051a4108b251c147aee40013696fc48
   languageName: node
   linkType: hard
 
@@ -540,17 +540,17 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@ki-cl/design@workspace:Design"
   dependencies:
-    "@fontsource-variable/inter": "npm:5.3.0"
-    "@fontsource-variable/jetbrains-mono": "npm:5.3.0"
-    "@fontsource-variable/noto-sans-arabic": "npm:5.3.0"
-    "@fontsource-variable/noto-sans-devanagari": "npm:5.3.0"
-    "@fontsource-variable/noto-sans-hk": "npm:5.3.1"
-    "@fontsource-variable/noto-sans-jp": "npm:5.3.1"
-    "@fontsource-variable/noto-sans-kr": "npm:5.3.1"
-    "@fontsource-variable/noto-sans-sc": "npm:5.3.1"
-    "@fontsource-variable/sometype-mono": "npm:5.3.0"
-    "@fontsource/barlow": "npm:5.3.0"
-    "@fontsource/barlow-semi-condensed": "npm:5.3.0"
+    "@fontsource-variable/inter": "npm:5.3.1"
+    "@fontsource-variable/jetbrains-mono": "npm:5.3.1"
+    "@fontsource-variable/noto-sans-arabic": "npm:5.3.1"
+    "@fontsource-variable/noto-sans-devanagari": "npm:5.3.2"
+    "@fontsource-variable/noto-sans-hk": "npm:5.3.2"
+    "@fontsource-variable/noto-sans-jp": "npm:5.3.2"
+    "@fontsource-variable/noto-sans-kr": "npm:5.3.2"
+    "@fontsource-variable/noto-sans-sc": "npm:5.3.2"
+    "@fontsource-variable/sometype-mono": "npm:5.3.1"
+    "@fontsource/barlow": "npm:5.3.1"
+    "@fontsource/barlow-semi-condensed": "npm:5.3.1"
     "@hookform/resolvers": "npm:5.5.7"
     "@mdx-js/rollup": "npm:^3.1.1"
     "@module-federation/vite": "patch:@module-federation/vite@npm%3A1.25.2#~/.yarn/patches/@module-federation-vite-npm-1.25.2-f1a039103f.patch"

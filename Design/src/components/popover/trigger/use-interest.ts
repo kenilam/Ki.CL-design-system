@@ -11,6 +11,9 @@ import {
   usePopoverParts,
 } from 'design/components/popover/context';
 
+// Partials
+import { isOpening, watchOpening } from './opening';
+
 // The defaults of `interest-delay-start` and `interest-delay-end`.
 const DELAY = { end: 250, start: 500 };
 
@@ -86,7 +89,7 @@ const useInterest = (trigger: HTMLElement | null) => {
     // Keyboard focus only: a script that moves focus, as a sheet does when it
     // opens, isn't interest.
     const focus = () => {
-      if (trigger.matches(':focus-visible')) {
+      if (!isOpening() && trigger.matches(':focus-visible')) {
         later(true, content ? DELAY.start : 0);
       }
     };
@@ -169,6 +172,8 @@ const useInterest = (trigger: HTMLElement | null) => {
       later(false, 0, false);
     };
 
+    const unwatch = watchOpening();
+
     trigger.addEventListener('pointerenter', enter);
     trigger.addEventListener('pointerleave', leave);
     trigger.addEventListener('focusin', focus);
@@ -186,6 +191,7 @@ const useInterest = (trigger: HTMLElement | null) => {
 
     return () => {
       clearTimeout(timer);
+      unwatch();
       trigger.removeEventListener('pointerenter', enter);
       trigger.removeEventListener('pointerleave', leave);
       trigger.removeEventListener('focusin', focus);

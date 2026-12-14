@@ -14,7 +14,7 @@ import 'design/components/popover/placement.scss';
 import './styles.scss';
 
 // Constants
-import { CLASS_NAME } from 'design/components/popover/constants';
+import { CLASS_NAME, INTERESTED } from 'design/components/popover/constants';
 
 // Class names
 import { getPlacementClassNames } from 'design/components/popover/class-names';
@@ -22,6 +22,7 @@ import { getPlacementClassNames } from 'design/components/popover/class-names';
 // Context
 import {
   usePopoverIds,
+  usePopoverInterest,
   usePopoverParts,
 } from 'design/components/popover/context';
 
@@ -50,6 +51,7 @@ const PopoverHint: React.FC<PopoverHintProps> = ({
   const nodeRef = useRef<HTMLDivElement | null>(null);
   const island = useIsland();
   const { content } = usePopoverParts();
+  const { interested } = usePopoverInterest();
   const count = useCount(nodeRef, !content);
 
   useSyncOpen(nodeRef, String(rest['aria-hidden']) === 'true');
@@ -63,6 +65,7 @@ const PopoverHint: React.FC<PopoverHintProps> = ({
       className={classNames(
         getPlacementClassNames({ offset, placement }),
         `${CLASS_NAME}__hint`,
+        { [INTERESTED]: interested },
         island,
         count?.className,
         className

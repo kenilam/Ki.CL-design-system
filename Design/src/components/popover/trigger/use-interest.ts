@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent } from 'react';
 
 // Constants
-import { CLASS_NAME } from 'design/components/popover/constants';
+import { CLASS_NAME, INTERESTED } from 'design/components/popover/constants';
 
 // Context
 import {
@@ -22,7 +22,9 @@ const DELAY = { end: 250, start: 500 };
  * so the hint doesn't return when the panel closes. Another hint opening
  * closes it, as the browser does for `popover="hint"`. A hint opened with
  * `open` closes with it: `true` on any of these, a number only on those that
- * aren't lost interest, which restarts its count instead.
+ * aren't lost interest, which restarts its count instead. The focused
+ * trigger's hint wins over one opened with `open`: that one never closes it,
+ * and closes itself if it opens while it shows.
  */
 const useInterest = (trigger: HTMLElement | null) => {
   const { id } = usePopoverIds();
@@ -133,14 +135,33 @@ const useInterest = (trigger: HTMLElement | null) => {
       later(false, 0, false);
     };
 
+    // Whether the focused trigger's hint shows because the visitor asked.
+    const focusedShows = () => {
+      const focused = document.activeElement?.id;
+      const shown = focused?.endsWith('__trigger')
+        ? document.getElementById(focused.replace(/__trigger$/, '__hint'))
+        : null;
+
+      return !!shown?.matches(`.${INTERESTED}:popover-open`);
+    };
+
     const other = (event: Event) => {
       const target = event.target as HTMLElement;
 
       if (
-        target === tip ||
         (event as ToggleEvent).newState !== 'open' ||
         !target.classList.contains(`${CLASS_NAME}__hint`)
       ) {
+        return;
+      }
+
+      const owned = !target.classList.contains(INTERESTED);
+      const closes =
+        target === tip
+          ? owned && focusedShows()
+          : !(owned && trigger.matches(':focus-within'));
+
+      if (!closes) {
         return;
       }
 

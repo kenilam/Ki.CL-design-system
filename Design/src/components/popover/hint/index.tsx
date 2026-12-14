@@ -20,7 +20,13 @@ import { CLASS_NAME } from 'design/components/popover/constants';
 import { getPlacementClassNames } from 'design/components/popover/class-names';
 
 // Context
-import { usePopoverIds } from 'design/components/popover/context';
+import {
+  usePopoverIds,
+  usePopoverParts,
+} from 'design/components/popover/context';
+
+// Hooks
+import { useCount } from 'design/components/popover/use-count';
 
 // Partials
 import { useIsland } from './use-island';
@@ -43,6 +49,8 @@ const PopoverHint: React.FC<PopoverHintProps> = ({
   const ids = usePopoverIds();
   const nodeRef = useRef<HTMLDivElement | null>(null);
   const island = useIsland();
+  const { content } = usePopoverParts();
+  const count = useCount(nodeRef, !content);
 
   useSyncOpen(nodeRef, String(rest['aria-hidden']) === 'true');
 
@@ -56,11 +64,13 @@ const PopoverHint: React.FC<PopoverHintProps> = ({
         getPlacementClassNames({ offset, placement }),
         `${CLASS_NAME}__hint`,
         island,
+        count?.className,
         className
       )}
       style={
         {
           ...ids.anchorStyle,
+          ...count?.style,
           ...style,
         } as React.CSSProperties
       }

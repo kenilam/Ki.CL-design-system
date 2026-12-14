@@ -107,3 +107,19 @@ $leave: var(--kicl--components--popover--leave-duration) var(--kicl-ease-in);
     }
   }
 }
+
+// `open` as a number: an animation that changes nothing counts the time, and
+// its end closes the popover. Hovering or focusing inside stops it, and it
+// starts over once that ends.
+.kicl--components--popover__content--counting:popover-open {
+  &:not(:hover, :focus-within) {
+    animation: kicl--components--popover--count
+      var(--kicl--components--popover--delay) linear;
+  }
+}
+
+@keyframes kicl--components--popover--count {
+  to {
+    visibility: visible;
+  }
+}

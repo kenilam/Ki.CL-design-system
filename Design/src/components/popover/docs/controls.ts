@@ -23,6 +23,10 @@ export const CONTROLS = {
 } satisfies ControlsSpec;
 
 export const HINT_CONTROLS = {
+  open: {
+    options: [false, true, 3000],
+    default: false,
+  },
   placement: {
     options: POPOVER_PLACEMENTS,
     default: 'block-start-center',

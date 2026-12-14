@@ -5,7 +5,15 @@ import type { Align, Gap, Side, Variant } from 'design/components/spec';
 
 export type PopoverProps = {
   children?: ReactNode;
-  open?: boolean;
+  /**
+   * `true` closes as soon as it's dismissed. A number keeps it that many
+   * milliseconds after it loses interest, counting from when it opens: hovering
+   * it, focusing it or pressing it stops the count, which starts over once that
+   * ends. Escape, a scroll, a press elsewhere and another hint opening close it
+   * at once. Each close calls `onOpenChange(false)`, where the owner sets it
+   * back to `false` so the same number opens it again.
+   */
+  open?: boolean | number;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   /**

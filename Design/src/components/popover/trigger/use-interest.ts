@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useEffectEvent } from 'react';
 
 // Constants
 import { CLASS_NAME } from 'design/components/popover/constants';
@@ -7,6 +7,7 @@ import { CLASS_NAME } from 'design/components/popover/constants';
 import {
   usePopoverIds,
   usePopoverInterest,
+  usePopoverOpen,
   usePopoverParts,
 } from 'design/components/popover/context';
 
@@ -19,12 +20,21 @@ const DELAY = { end: 250, start: 500 };
  * or after it's pressed, until the press or focus moves elsewhere, Escape, or a
  * scroll that moves the trigger. A trigger that opens a panel doesn't keep it,
  * so the hint doesn't return when the panel closes. Another hint opening
- * closes it, as the browser does for `popover="hint"`.
+ * closes it, as the browser does for `popover="hint"`. A hint opened with
+ * `open` closes with it: `true` on any of these, a number only on those that
+ * aren't lost interest, which restarts its count instead.
  */
 const useInterest = (trigger: HTMLElement | null) => {
   const { id } = usePopoverIds();
   const { content, hint } = usePopoverParts();
   const { setInterested } = usePopoverInterest();
+  const { delay, open, setOpen } = usePopoverOpen();
+  const closes = useEffectEvent((lost: boolean) => {
+    return !content && open && (delay === null || !lost);
+  });
+  const close = useEffectEvent(() => {
+    setOpen(false);
+  });
 
   useEffect(() => {
     const tip = document.getElementById(`${id}__hint`);
@@ -36,11 +46,19 @@ const useInterest = (trigger: HTMLElement | null) => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     let pinned = false;
 
-    const later = (interested: boolean, delay: number) => {
+    // Whether it closes is decided now: a press that dismisses it can also
+    // be the one that opens it, which its owner does before the timer runs.
+    const later = (interested: boolean, wait: number, lost = true) => {
+      const closing = !interested && closes(lost);
+
       clearTimeout(timer);
       timer = setTimeout(() => {
         setInterested(interested);
-      }, delay);
+
+        if (closing) {
+          close();
+        }
+      }, wait);
     };
 
     const held = () => {
@@ -89,7 +107,7 @@ const useInterest = (trigger: HTMLElement | null) => {
       }
 
       pinned = false;
-      later(false, 0);
+      later(false, 0, false);
     };
 
     // Scrolling the page, or a part the trigger is in, moves the trigger away
@@ -100,7 +118,7 @@ const useInterest = (trigger: HTMLElement | null) => {
       }
 
       pinned = false;
-      later(false, 0);
+      later(false, 0, false);
     };
 
     // Escape closes an open hint first. Marked as handled, so the sheet or
@@ -112,7 +130,7 @@ const useInterest = (trigger: HTMLElement | null) => {
 
       event.preventDefault();
       pinned = false;
-      later(false, 0);
+      later(false, 0, false);
     };
 
     const other = (event: Event) => {
@@ -127,7 +145,7 @@ const useInterest = (trigger: HTMLElement | null) => {
       }
 
       pinned = false;
-      later(false, 0);
+      later(false, 0, false);
     };
 
     trigger.addEventListener('pointerenter', enter);

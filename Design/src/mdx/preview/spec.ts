@@ -4,7 +4,7 @@ export type Value = string | number | boolean | undefined;
 export type Values = Record<string, Value>;
 
 export type Control = {
-  options: readonly (string | number)[] | 'boolean';
+  options: readonly (string | number | boolean)[] | 'boolean';
   /**
    * The component's own default, if it's in the list. Choosing it sets no
    * prop, so the list needs no "Default". `true` for a boolean that is on

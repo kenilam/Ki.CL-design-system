@@ -1,6 +1,9 @@
 import React, { useRef } from 'react';
 import { createPortal } from 'react-dom';
 
+// Libraries
+import classNames from 'classnames';
+
 // Helpers
 import { mergeRefs } from 'design/helper';
 
@@ -17,6 +20,9 @@ import { getContentClassNames } from 'design/components/popover/class-names';
 
 // Context
 import { usePopoverIds } from 'design/components/popover/context';
+
+// Hooks
+import { useCount } from 'design/components/popover/use-count';
 
 // Partials
 import { useContent } from './use-content';
@@ -40,6 +46,7 @@ const PopoverContent = React.forwardRef<HTMLElement, PopoverContentProps>(
     const isLabelled = Boolean(rest['aria-label'] || rest['aria-labelledby']);
     const nodeRef = useRef<HTMLElement | null>(null);
     const shown = useContent(nodeRef);
+    const count = useCount(nodeRef, true);
 
     const panel = (
       <section
@@ -49,7 +56,7 @@ const PopoverContent = React.forwardRef<HTMLElement, PopoverContentProps>(
         role='dialog'
         aria-labelledby={isLabelled ? undefined : `${ids.id}__trigger`}
         className={getContentClassNames({
-          className,
+          className: classNames(count?.className, className),
           offset,
           placement,
           variant,
@@ -57,6 +64,7 @@ const PopoverContent = React.forwardRef<HTMLElement, PopoverContentProps>(
         style={
           {
             ...ids.anchorStyle,
+            ...count?.style,
             ...style,
           } as React.CSSProperties
         }

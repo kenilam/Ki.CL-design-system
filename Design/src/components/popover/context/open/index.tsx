@@ -7,6 +7,7 @@ type Props = Omit<PopoverProps, 'inline'>;
 
 type Value = {
   open: boolean;
+  delay: number | null;
   setOpen: (open: boolean) => void;
 };
 
@@ -20,7 +21,8 @@ const Open: React.FunctionComponent<Props> = ({
 }) => {
   const isControlled = open !== undefined;
   const [uncontrolled, setUncontrolled] = useState(defaultOpen);
-  const isOpen = isControlled ? Boolean(open) : uncontrolled;
+  const isOpen = isControlled ? open !== false : uncontrolled;
+  const delay = typeof open === 'number' ? open : null;
 
   const setOpen = (next: boolean) => {
     if (!isControlled) {
@@ -31,7 +33,7 @@ const Open: React.FunctionComponent<Props> = ({
   };
 
   return (
-    <OpenContext.Provider value={{ open: isOpen, setOpen }}>
+    <OpenContext.Provider value={{ delay, open: isOpen, setOpen }}>
       {children}
     </OpenContext.Provider>
   );

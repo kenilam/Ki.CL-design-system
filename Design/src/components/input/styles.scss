@@ -68,9 +68,12 @@
     --kicl--components--input--padding-inline: 0;
 
     appearance: textfield;
-    field-sizing: content;
-    inline-size: auto;
-    min-inline-size: 1ch;
+
+    @supports (field-sizing: content) {
+      field-sizing: content;
+      inline-size: auto;
+      min-inline-size: 1ch;
+    }
 
     &::-webkit-inner-spin-button,
     &::-webkit-outer-spin-button {

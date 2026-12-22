@@ -1,0 +1,14 @@
+.kicl--components--input__sizer > * {
+  grid-area: 1 / 1;
+}
+
+.kicl--components--input__sizer > .kicl--components--input {
+  inline-size: 0;
+  min-inline-size: 100%;
+}
+
+.kicl--components--input__mirror {
+  min-inline-size: 1ch;
+  visibility: hidden;
+  white-space: pre;
+}

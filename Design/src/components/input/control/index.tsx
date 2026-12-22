@@ -47,4 +47,4 @@ const Control: React.FunctionComponent<Props> = ({
   );
 };
 
-export { Control };
+export { Control, type Props };

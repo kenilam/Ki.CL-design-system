@@ -15,6 +15,7 @@ import './styles.search.scss';
 // Partials
 import { Control } from './control';
 import { Group } from './group';
+import { Unstyled } from './unstyled';
 
 /**
  * With `before` or `after`, `className` and `style` go to the wrapping label
@@ -36,14 +37,15 @@ const Input = React.forwardRef<HTMLInputElement, Props>(
     }
 
     const { after, before, className, style, ...rest } = props;
+    const Field = props.unstyled ? Unstyled : Control;
 
     if (!before && !after) {
-      return <Control {...props} ref={ref} />;
+      return <Field {...props} ref={ref} />;
     }
 
     return (
       <Group after={after} before={before} className={className} style={style}>
-        <Control {...rest} className={`${INPUT_GROUP}__control`} ref={ref} />
+        <Field {...rest} className={`${INPUT_GROUP}__control`} ref={ref} />
       </Group>
     );
   }

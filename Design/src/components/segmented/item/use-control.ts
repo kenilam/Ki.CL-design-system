@@ -6,13 +6,16 @@ import type { SegmentedItemProps } from 'design/components/segmented/spec';
 // Context
 import { useChoice, useSegmented } from 'design/components/segmented/context';
 
+// Scripts
+import * as scroll from 'design/components/segmented/scroll';
+
 type Props = Pick<
   SegmentedItemProps,
   'onChange' | 'onKeyDown' | 'onPointerDown' | 'value'
 >;
 
 const useControl = ({ onChange, onKeyDown, onPointerDown, value }: Props) => {
-  const { id } = useSegmented();
+  const { id, optionsRef } = useSegmented();
   const choice = useChoice();
   const controlled = choice.value !== undefined;
 
@@ -24,9 +27,9 @@ const useControl = ({ onChange, onKeyDown, onPointerDown, value }: Props) => {
       onChange?.(event);
       choice.onValueChange(value);
 
-      event.currentTarget.parentElement?.scrollIntoView({
-        block: 'nearest',
-        inline: 'nearest',
+      scroll.to({
+        label: event.currentTarget.parentElement,
+        row: optionsRef.current,
       });
     },
     onKeyDown: (event: React.KeyboardEvent<HTMLInputElement>) => {

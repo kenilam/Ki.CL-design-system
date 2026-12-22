@@ -9,6 +9,9 @@ import { Layout } from 'design/components/layout';
 // Context
 import { useSegmented } from 'design/components/segmented/context';
 
+// Scripts
+import * as scroll from 'design/components/segmented/scroll';
+
 // Partials
 import { legendOf } from 'design/components/segmented/children';
 
@@ -18,10 +21,10 @@ import './styles.scss';
 const CLASS_NAME = 'kicl--components--segmented__options';
 
 const back = (event: React.SyntheticEvent<HTMLDivElement>) => {
-  event.currentTarget
-    .querySelector(':checked')
-    ?.closest('label')
-    ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  scroll.to({
+    label: event.currentTarget.querySelector(':checked')?.closest('label'),
+    row: event.currentTarget,
+  });
 };
 
 const onBlur = (event: React.FocusEvent<HTMLDivElement>) => {

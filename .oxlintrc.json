@@ -93,6 +93,12 @@
           }
         ]
       }
+    },
+    {
+      "files": ["Design/src/components/input/docs/unstyled/preview.tsx"],
+      "rules": {
+        "jsx-a11y/no-autofocus": "off"
+      }
     }
   ]
 }

@@ -18,7 +18,7 @@ The remote's manifest is at `http://localhost:3200/client/mf-manifest.json`, whi
 | `make build` | Build `Design/dist` only |
 | `make lint` | oxlint and stylelint |
 | `make typecheck` | `tsc --noEmit` on `Design` |
-| `make words` | Send this repo's English to the local Ki.CL-i18n at `KICL_I18N_URL`, as each deploy does; `make words.prune` removes dead keys a release later |
+| `make words` | Send this repo's English to Ki.CL-i18n at `KICL_I18N_URL` (dev's by default), as each deploy does; `make words.prune` removes dead keys a release later |
 
 ## What it exposes
 
@@ -27,9 +27,9 @@ The remote's manifest is at `http://localhost:3200/client/mf-manifest.json`, whi
 | `design/components` | `Design/src/components` |
 | `design/core` | `Design/src/core`: the reset, tokens and `kicl-*` utilities. Import it once, before anything else. |
 | `design/core/constants` | `Design/src/core/constants.ts` |
-| `design/docs` | `Docs`: a home page and a page for each component, each with a live preview, presets and their code. A host mounts it under any route that ends in a splat, such as `<Route path='design-system/*' element={<Docs />} />` |
+| `design/docs` | `Docs`: a home page, a page for each component with a live preview, presets and their code, and the pattern and token pages. A host mounts it under any route that ends in a splat, such as `<Route path='design-system/*' element={<Docs />} />` |
 | `design/helper` | `readColor`, `mergeRefs`, `CSSUnit` and `truncateText` |
-| `design/hooks` | `useResponsive`, `useResizeObserver`, `useClipboard`, `useNow` |
+| `design/hooks` | `useResponsive`, `useResizeObserver`, `useClipboard`, `useNow`, `useClosedBy`, `useInView`, `useOverlayContents`, `usePrinting`, and `useTranslation` with `Trans` |
 | `design/icons` | `Company`, `Logo`, `Menu` and the `IconType` type |
 | `design/router` | The `Router`, and `Route` and `Routes`, where a `protectedBy` check guards a route; `useCloseOnNavigate` and the `react-router-dom` APIs the site uses |
 | `design/status` | The HTTP status pages, `Status401` for a route its check refused, and the route `ErrorElement` |
@@ -46,7 +46,7 @@ All the CSS goes out as one stylesheet (`bundleAllCSS`). It loads with whichever
 - **Paper is part of the system.** `core/styles/print.scss` sets type in points, so everything in rem follows it, sets the page margin, and hides what only a screen can use: anything with `kicl-print-hidden`, which the global header and the `Details` marker carry. Every `Details` prints open, whatever state it is in. `useResponsive` takes the dark theme off for the print. A view that needs a smaller size on paper puts `kicl-print-font-size-small`, `-smaller` or `-smallest` on one of its elements, and `kicl-print-break-inside-avoid` and `kicl-print-break-after-avoid` keep blocks and headings from splitting across sheets.
 - **No copy in components.** Every label, placeholder and message is a key in `Design/src/locales/en-US/design.json`, read with `useCopy` from `Design/src/locales/use-copy.ts`. With a host, the text comes from the `design` namespace in its database, sent there by `make words` locally and by each deploy's `Words` step. With no host, or for a key the database does not have yet, it is the English in the build. `useCopy` never suspends, because components render inside spinners and outside any route.
 - **The docs' prose has its own namespace.** MDX pages and preset descriptions read `Design/src/locales/en-US/design-docs.json` through `Copy` in `Design/src/mdx/copy.tsx`, so visitors who never open the docs don't download them. Each section is one Markdown string. Code samples stay in the MDX. Docs only render in the host, so this namespace comes from the database alone and is sent the same way.
-- **Docs are MDX beside each component, and they present rather than explain.** A component's page is `Design/src/components/<name>/docs/index.mdx`, loaded when it is opened, and listed once its folder is in a group in `Design/src/docs/constants.ts`. A page is a lead sentence and one `<Preview>`: the example on a stage, a dropdown of presets, a toggle for each prop in the page's `docs/controls.ts`, and the code for what is shown. Each preset is a folder in `docs/`: `preview.tsx` is the example, a component named `Preview` that spreads the props it is given last on the page's component, and `preset.tsx` wraps it in a `<Preset>` with the file itself, read with `?raw`, as the code. The code shows the component under the preset's name with the chosen props written on that tag, so the file and the code can't disagree. The routes are relative, so the docs work under whatever path the host mounts them on.
+- **Docs are MDX beside each component, and they present rather than explain.** A component's page is `Design/src/components/<name>/docs/index.mdx`, loaded when it is opened, and listed once it is in a category in `Design/src/component-pages.ts`. A page is a lead sentence and one `<Preview>`: the example on a stage, a dropdown of presets, a toggle for each prop in the page's `docs/controls.ts`, and the code for what is shown. Each preset is a folder in `docs/`: `preview.tsx` is the example, a component named `Preview` that spreads the props it is given last on the page's component, and `preset.tsx` wraps it in a `<Preset>` with the file itself, read with `?raw`, as the code. The code shows the component under the preset's name with the chosen props written on that tag, so the file and the code can't disagree. The routes are relative, so the docs work under whatever path the host mounts them on.
 - **Cascade layers match the host.** `Design/scripts/get-style-layer.ts` and Ki.CL's `App/.client/helper/get-style-layer.ts` must list the same layers in the same order. Both stylesheets end up on one page, and the first layer order the browser sees applies to both.
 
 ## Hosting

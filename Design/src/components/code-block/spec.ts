@@ -4,6 +4,7 @@ export const CODE_BLOCK_LANGUAGES = [
   'css',
   'javascript',
   'markup',
+  'text',
   'tsx',
 ] as const;
 

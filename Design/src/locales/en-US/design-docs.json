@@ -14,7 +14,7 @@
   "animation_preset_after_a_wait_name": "After a wait",
   "animation_preset_basic": "A card that fades in. Change `property` to see it slide, zoom or blur instead.",
   "animation_preset_basic_name": "Basic",
-  "animation_preset_one_after_another": "For a few things that come in one by one, each with a longer `delay`.",
+  "animation_preset_one_after_another": "For a few things that come in one by one.",
   "animation_preset_one_after_another_name": "One after another",
   "badge_intro": "A small label for a status, a count or a tag. `variant` is the look and `level` is the meaning, the same as on [Button]({{docs}}components/action/button). Text that doesn’t fit on one line ends with an ellipsis.",
   "badge_preset_a_date": "For a date next to a post or a change.",

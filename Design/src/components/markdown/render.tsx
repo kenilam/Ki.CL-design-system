@@ -4,7 +4,15 @@ import React from 'react';
 import type { Token, Tokens } from 'marked';
 
 // Components
-import { Heading, List, ListItem, Separator, Text } from 'design/components';
+import {
+  CODE_BLOCK_LANGUAGES,
+  CodeBlock,
+  Heading,
+  List,
+  ListItem,
+  Separator,
+  Text,
+} from 'design/components';
 import type { HeadingIs } from 'design/components';
 
 // Partials
@@ -28,9 +36,16 @@ const render = (tokens: Token[]): React.ReactNode[] => {
         );
       case 'code':
         return (
-          <Text is='pre' key={key}>
+          <CodeBlock
+            key={key}
+            language={
+              CODE_BLOCK_LANGUAGES.find((language) => {
+                return language === token.lang;
+              }) ?? 'text'
+            }
+          >
             {token.text}
-          </Text>
+          </CodeBlock>
         );
       case 'heading':
         return (

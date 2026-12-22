@@ -190,7 +190,6 @@
   "docs_tokens": "Tokens",
   "docs_tokens_open": "Show all tokens",
   "docs_tokens_summary": "The values every component is built from: color, spacing, size, type, motion and stacking.",
-  "document_title": "Ki.CL | {{title}}",
   "file_input_drop": "Drop a file here, or **choose one**",
   "file_input_drop_multiple": "Drop files here, or **choose them**",
   "file_input_files": "{{count}} files",

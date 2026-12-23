@@ -36,6 +36,11 @@ const useDismiss = (nodeRef: React.RefObject<HTMLElement | null>) => {
         return;
       }
 
+      // A scroll in a box that doesn't hold the trigger can't move the panel.
+      if (event.target instanceof Node && !event.target.contains(trigger)) {
+        return;
+      }
+
       const anchor = trigger?.getBoundingClientRect();
       const panel = node.getBoundingClientRect();
 

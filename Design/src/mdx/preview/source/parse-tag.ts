@@ -3,6 +3,8 @@ import { type Attribute, SPREAD } from './tag';
 
 const QUOTES = new Set(["'", '"', '`']);
 
+const GAP = /^(?:\s|\/\/[^\n]*|\/\*[\s\S]*?\*\/)*/;
+
 const closeBrace = (source: string, from: number) => {
   let depth = 0;
 
@@ -48,9 +50,7 @@ export const parseTag = (source: string, start: number) => {
   let closing = '>';
 
   for (;;) {
-    while (/\s/.test(source[position] ?? '')) {
-      position += 1;
-    }
+    position += GAP.exec(source.slice(position))?.[0].length ?? 0;
 
     const rest = source.slice(position, position + 2);
 
@@ -84,6 +84,12 @@ export const parseTag = (source: string, start: number) => {
     }
 
     const attribute = /^[\w.:-]+/.exec(source.slice(position))?.[0] ?? '';
+
+    if (attribute === '') {
+      position += 1;
+
+      continue;
+    }
 
     position += attribute.length;
 

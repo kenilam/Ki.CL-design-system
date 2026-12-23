@@ -9,6 +9,7 @@ import { federation } from '@module-federation/vite';
 import { compression } from 'vite-plugin-compression2';
 
 import { getStyleLayer, LAYER_ORDER } from './scripts/get-style-layer.ts';
+import { iconMasks } from './scripts/icon-masks.ts';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
@@ -30,6 +31,7 @@ export default defineConfig({
     compression({ algorithms: ['gzip', 'brotliCompress'] }),
     // Before React, which compiles the JSX that MDX outputs.
     { enforce: 'pre', ...mdx() },
+    iconMasks(),
     react({ include: /\.(mdx|tsx?)$/ }),
     federation({
       name: 'design',

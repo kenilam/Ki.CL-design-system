@@ -45,6 +45,8 @@ export const propsOf = (
 
     if (values[name] !== undefined || literals.has(name)) {
       props[name] = values[name];
+    } else if (control.controlled) {
+      props[name] = false;
     }
 
     const report = control.on ?? REPORTS[name];

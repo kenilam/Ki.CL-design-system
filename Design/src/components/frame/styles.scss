@@ -43,7 +43,7 @@
 .kicl--theme--light,
 .kicl--theme--dark {
   --kicl--components--frame--background-color: var(--kicl-surface-muted-color);
-  --kicl--components--frame--border-color: var(--kicl-separator-color);
+  --kicl--components--frame--border-color: var(--kicl-surface-border-color);
 }
 
 /*

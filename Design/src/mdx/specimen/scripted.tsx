@@ -3,7 +3,8 @@ import React from 'react';
 // Partials
 import type { ControlsSpec } from 'design/mdx/preview/spec';
 import { useForcedState } from './use-forced-state';
-import { type Script, useScript } from './use-script';
+import type { Script } from './steps';
+import { useScript } from './use-script';
 import { useScrolled } from './use-scrolled';
 
 type Options = Script & {

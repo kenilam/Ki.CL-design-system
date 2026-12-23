@@ -44,6 +44,7 @@ import './layout.gap.scss';
 import './layout.frames.scss';
 import './layout.span.scss';
 import './grid-template.scss';
+import 'virtual:icon-masks.css';
 import './look-like.scss';
 import './motion.scss';
 import './overflow.scss';

@@ -6,8 +6,8 @@ type TokenPath = {
 
 /**
  * Matched by the name's start after `kicl-`, longest first. `null` leaves a
- * name out because a component prop sets it, and `yarn check:search` fails on
- * a built name that matches nothing here.
+ * name out because a component handles it, and `yarn check:search` fails on a
+ * built name that matches nothing here.
  */
 const PAGE_BY_PREFIX: Record<string, TokenPath | null> = {
   'align-self': 'utilities/display',
@@ -43,6 +43,7 @@ const PAGE_BY_PREFIX: Record<string, TokenPath | null> = {
   hidden: 'accessibility/visibility',
   'hidden-up-to': 'foundations/breakpoints',
   hyphens: 'foundations/typography',
+  icon: null,
   'inline-size': 'foundations/size',
   inset: 'utilities/position',
   'justify-self': 'utilities/display',

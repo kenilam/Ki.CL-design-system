@@ -1,0 +1,85 @@
+.kicl--docs--specimen {
+  border: var(--kicl-size-1px) solid var(--kicl-separator-color);
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 1fr);
+
+  &__stage {
+    align-content: safe center;
+    background-color: var(--kicl-body-background-color);
+    display: grid;
+    min-block-size: var(--kicl-size-8x);
+    contain: paint;
+    padding: var(--kicl-gutter);
+  }
+
+  &__caption {
+    border-block-start: var(--kicl-size-1px) solid var(--kicl-separator-color);
+    padding: var(--kicl-gutter-narrower) var(--kicl-gutter-narrow);
+  }
+
+  &--cell {
+    contain: inline-size;
+    position: relative;
+  }
+
+  // The link's `will-change` would make the link itself the box its cover fills.
+  &--cell &__caption a {
+    will-change: auto;
+  }
+
+  // The caption's link covers the whole cell, so the preview opens the page too.
+  &--cell &__caption a::after {
+    content: '';
+    inset: 0;
+    position: absolute;
+  }
+
+  &--cell &__stage {
+    block-size: var(--kicl-size-12x);
+    contain: size paint;
+    place-content: center;
+    place-items: center;
+  }
+
+  &--cell dialog {
+    --kicl--components--dialog--min-block-size: auto;
+
+    block-size: 100%;
+
+    // The dialog asks for the screen's height with a utility, a later layer.
+    min-block-size: 0 !important;
+    inline-size: 100%;
+    inset: 0;
+    max-block-size: 100%;
+    max-inline-size: 100%;
+  }
+
+  // A dialog shown in place covers its trigger, as its backdrop would.
+  &--cell dialog:not([popover]) {
+    background-color: var(--kicl-body-background-color);
+  }
+
+  // An example larger or smaller than a cell is drawn at another size.
+  &--zoom-in &__stage > * {
+    zoom: 1.75;
+  }
+
+  &--zoom-out &__stage > * {
+    zoom: 0.7;
+  }
+
+  &--zoom-far-out &__stage > * {
+    zoom: 0.45;
+  }
+
+  &--fills &__stage {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    justify-items: stretch;
+
+    > * {
+      max-block-size: 100%;
+      overflow: clip;
+      overflow-clip-margin: var(--kicl-gutter-narrow);
+    }
+  }
+}

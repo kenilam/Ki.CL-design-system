@@ -2,7 +2,7 @@ import type { Checkbox, CheckboxGroup } from 'design/components';
 import type { Controlled, ControlsSpec } from 'design/mdx/preview';
 
 export const CONTROLS = {
-  checked: 'boolean',
+  checked: { controlled: true, options: 'boolean' },
   disabled: 'boolean',
   required: 'boolean',
   'aria-invalid': 'boolean',

@@ -21,6 +21,8 @@ export type Control = {
    * `split`. While they hold, the control is hidden and the prop left out.
    */
   unless?: Values;
+  /** Passes `false` while a boolean is off, for an input React has to control. */
+  controlled?: boolean;
   /** Another prop whose value this list leaves out, such as `is` for `lookLike`. */
   except?: string;
   /**

@@ -29,6 +29,7 @@ const { setTheme, theme } = useResponsive();
 
 const Preset = (
   <Origin
+    controls={{ checked: 'boolean' }}
     code={code}
     description={description}
     label='switch_preset_dark_theme_name'

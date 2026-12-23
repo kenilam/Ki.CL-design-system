@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 
 // Partials
 import { Mask } from './mask';
@@ -7,25 +8,40 @@ import { Mask } from './mask';
 import { ICONS } from './constants';
 
 const Masks: React.FunctionComponent = () => {
-  const [icons, setIcons] = useState<HTMLDivElement | null>(null);
+  const [properties, setProperties] = useState('');
 
-  const properties = icons
-    ? Object.keys(ICONS).map((name, index) => {
-        const svg = encodeURIComponent(icons.children[index].outerHTML);
+  const readIcons = (icons: HTMLDivElement | null) => {
+    if (!icons) {
+      return;
+    }
 
-        return `--kicl-icon-${name}: url("data:image/svg+xml,${svg}");`;
-      })
-    : [];
+    setProperties(
+      Array.from(icons.querySelectorAll('svg'))
+        .map((child) => {
+          const { id } = child.dataset;
+          const svg = encodeURIComponent(child.outerHTML);
+
+          return `--kicl-icon-${id}: url('data:image/svg+xml,${svg}');`;
+        })
+        .join('')
+    );
+  };
+
+  if (properties) {
+    return createPortal(
+      <style data-component='icons' data-scope='masks'>
+        {`:root {${properties}}`}
+      </style>,
+      globalThis.document.head
+    );
+  }
 
   return (
-    <>
-      <div hidden ref={setIcons}>
-        {(Object.keys(ICONS) as (keyof typeof ICONS)[]).map((name) => {
-          return <Mask id={name} key={name} />;
-        })}
-      </div>
-      <style>{`:root {${properties.join('')}}`}</style>
-    </>
+    <div hidden ref={readIcons}>
+      {(Object.keys(ICONS) as (keyof typeof ICONS)[]).map((name) => {
+        return <Mask id={name} key={name} />;
+      })}
+    </div>
   );
 };
 

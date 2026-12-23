@@ -8,7 +8,7 @@ type Props = { id: keyof typeof ICONS };
 const Mask: React.FunctionComponent<Props> = ({ id }) => {
   const Icon = ICONS[id];
 
-  return <Icon />;
+  return <Icon data-id={id} />;
 };
 
 export { Mask };

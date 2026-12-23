@@ -12,7 +12,13 @@ const closeBrace = (source: string, from: number) => {
     const char = source[index];
 
     if (QUOTES.has(char)) {
-      index = source.indexOf(char, index + 1);
+      const quote = source.indexOf(char, index + 1);
+
+      if (quote === -1) {
+        return source.length;
+      }
+
+      index = quote;
 
       continue;
     }
@@ -38,7 +44,9 @@ const closeBrace = (source: string, from: number) => {
 };
 
 const closeQuote = (source: string, from: number) => {
-  return source.indexOf(source[from], from + 1) + 1;
+  const quote = source.indexOf(source[from], from + 1);
+
+  return quote === -1 ? source.length : quote + 1;
 };
 
 export const parseTag = (source: string, start: number) => {

@@ -491,7 +491,7 @@ export const PAGES = {
           import('design/components/popover/docs/controls'),
         ]);
 
-        return scripted(Preview, CONTROLS);
+        return scripted(Preview, CONTROLS, { reopens: true });
       }),
     },
     details: {

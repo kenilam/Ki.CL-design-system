@@ -1,0 +1,12 @@
+// The page behind an open menu stays where it is, so only the menu scrolls.
+:root:has(.kicl--docs--components--menu:popover-open) {
+  overflow: hidden;
+}
+
+// Beside its button the menu ends at the window's edge and scrolls inside,
+// so that placement fits whenever there is room at the side.
+@supports (max-block-size: stretch) {
+  .kicl--components--popover__content.kicl--docs--components--menu {
+    max-block-size: stretch;
+  }
+}

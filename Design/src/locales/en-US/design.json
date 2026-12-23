@@ -113,7 +113,7 @@
   "component_spinner": "Spinner",
   "component_status": "Status",
   "component_summary": "What the component is for",
-  "component_summary_animated": "Text and headings that come in one word or one letter at a time.",
+  "component_summary_animated": "Text and headings whose words or letters animate in and out, or scramble into place.",
   "component_summary_animation": "Brings an element in with a fade, a slide, a zoom or a blur, and takes it out the same way.",
   "component_summary_badge": "A small label for a status, a count or a tag.",
   "component_summary_breadcrumb": "The trail of pages that leads to the one you’re on.",

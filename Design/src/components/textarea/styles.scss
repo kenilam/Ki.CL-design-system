@@ -1,6 +1,6 @@
 :root {
-  --kicl--components--textarea--border-color: var(--kicl-color-black);
-  --kicl--components--textarea--border-radius: var(--kicl-gutter-narrower);
+  --kicl--components--textarea--border-color: var(--kicl-color-grey-700);
+  --kicl--components--textarea--border-radius: var(--kicl-border-radius-sm);
   --kicl--components--textarea--border-width: var(--kicl-size-1px);
   --kicl--components--textarea--min-block-size: var(--kicl-size-8x);
   --kicl--components--textarea--padding-block: var(--kicl-gutter-narrower);
@@ -14,14 +14,6 @@
   --kicl--components--textarea--read-only-background-color: var(
     --kicl-body-background-color
   );
-}
-
-.kicl--theme--dark {
-  --kicl--components--textarea--border-color: var(--kicl-color-grey);
-}
-
-.kicl--theme--light {
-  --kicl--components--textarea--border-color: var(--kicl-color-black);
 }
 
 .kicl--components--textarea {

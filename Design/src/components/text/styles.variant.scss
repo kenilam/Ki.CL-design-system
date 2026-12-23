@@ -2,7 +2,7 @@
   &--level--neutral {
     --kicl--components--text--color: var(--kicl-body-color);
     --kicl--components--text--color-secondary: var(--kicl-color-neutral-64);
-    --kicl--components--text--fill: var(--kicl-color-neutral-a12);
+    --kicl--components--text--fill: var(--kicl-color-neutral-a8);
   }
 
   @each $level in map.keys(map.remove($levels, 'neutral')) {

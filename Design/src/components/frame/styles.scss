@@ -3,7 +3,7 @@
 
   --kicl--components--frame--delay: 0ms;
   --kicl--components--frame--gap: var(--kicl-gutter);
-  --kicl--components--frame--radius: var(--kicl-size);
+  --kicl--components--frame--radius: var(--kicl-border-radius-md);
   --kicl--components--frame--inset: clamp(
     var(--kicl-gutter),
     5vi,
@@ -40,14 +40,10 @@
 }
 
 :root,
-.kicl--theme--light {
-  --kicl--components--frame--background-color: var(--kicl-color-grey-200);
-  --kicl--components--frame--border-color: var(--kicl-color-grey-300);
-}
-
+.kicl--theme--light,
 .kicl--theme--dark {
-  --kicl--components--frame--background-color: var(--kicl-color-neutral-a8);
-  --kicl--components--frame--border-color: transparent;
+  --kicl--components--frame--background-color: var(--kicl-surface-muted-color);
+  --kicl--components--frame--border-color: var(--kicl-surface-border-color);
 }
 
 /*

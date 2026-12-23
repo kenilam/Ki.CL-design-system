@@ -5,6 +5,7 @@
   --kicl-size-2px: 2px;
   --kicl-size-3px: 3px;
   --kicl-size-half: calc(var(--kicl-size) * 0.5);
+  --kicl-size-quarter: calc(var(--kicl-size) * 0.25);
   --kicl-size-2x: calc(var(--kicl-size) * 2);
   --kicl-size-3x: calc(var(--kicl-size) * 3);
   --kicl-size-4x: calc(var(--kicl-size) * 4);
@@ -25,6 +26,16 @@
   --kicl-size-19x: calc(var(--kicl-size) * 19);
   --kicl-size-20x: calc(var(--kicl-size) * 20);
   --kicl-size-full: 100%;
+  --kicl-border-radius: var(--kicl-size-half);
+  --kicl-border-radius-none: 0px;
+  --kicl-border-radius-xs: calc(var(--kicl-border-radius) * 0.25);
+  --kicl-border-radius-sm: calc(var(--kicl-border-radius) * 0.5);
+  --kicl-border-radius-md: var(--kicl-border-radius);
+  --kicl-border-radius-lg: calc(var(--kicl-border-radius) * 2);
+  --kicl-border-radius-xl: calc(var(--kicl-border-radius) * 3);
+  --kicl-border-radius-xxl: calc(var(--kicl-border-radius) * 4);
+  --kicl-border-radius-max: calc(var(--kicl-border-radius) * 6);
+  --kicl-border-radius-full: 100%;
   --kicl-field-line: calc(
     var(--kicl-font-size-small) * var(--kicl-line-height)
   );
@@ -34,15 +45,10 @@
   );
 }
 
-@include make-size-variable-class('border-radius', 'none', '0px');
-@include make-size-variable-class('border-radius', 'xs', '2px');
-@include make-size-variable-class('border-radius', 'sm', 'half');
-@include make-size-variable-class('border-radius', 'md');
-@include make-size-variable-class('border-radius', 'lg', '2x');
-@include make-size-variable-class('border-radius', 'xl', '3x');
-@include make-size-variable-class('border-radius', 'xxl', '4x');
-@include make-size-variable-class('border-radius', 'max', '6x');
-@include make-size-variable-class('border-radius', 'full', 'full');
+@each $step in ('none', 'xs', 'sm', 'md', 'lg', 'xl', 'xxl', 'max', 'full') {
+  @include make-variable-class('border-radius', $step);
+}
+
 @include make-size-variable-class('inline-size', 'xxs', '2x');
 @include make-size-variable-class('inline-size', 'xs', '4x');
 @include make-size-variable-class('inline-size', 'sm', '6x');

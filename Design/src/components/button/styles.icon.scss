@@ -3,13 +3,11 @@
   $icon-size: var(--kicl--components--button--icon-size);
   $inset: calc((#{$block-size} - #{$icon-size}) / 2);
 
-  --kicl--components--button--border-radius: 50%;
   --kicl--components--button--padding-block: #{$inset};
   --kicl--components--button--padding-inline: #{$inset};
   --kicl--components--button--padding-inline-icon: #{$inset};
   --kicl--components--spinner--font-size: #{$icon-size};
 
-  backdrop-filter: blur(var(--kicl-gutter));
   display: grid;
 
   > svg {

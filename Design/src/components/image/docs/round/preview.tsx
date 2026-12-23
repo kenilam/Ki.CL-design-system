@@ -12,7 +12,7 @@ const Preview: React.FC<Props> = (props) => {
       alt=''
       className={classNames(
         'kicl-aspect-ratio-square',
-        'kicl-border-radius-max',
+        'kicl-border-radius-full',
         'kicl-inline-size-columns-1'
       )}
       data='/assets/static/icon-192.png'

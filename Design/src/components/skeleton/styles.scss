@@ -1,7 +1,7 @@
 :root {
   --kicl--components--skeleton--aspect-ratio: auto;
   --kicl--components--skeleton--block-size: auto;
-  --kicl--components--skeleton--border-radius: var(--kicl-size-half);
+  --kicl--components--skeleton--border-radius: var(--kicl-border-radius-sm);
   --kicl--components--skeleton--inline-size: 100%;
   --kicl--components--skeleton--animation-duration: var(
     --kicl-transition-duration-slower

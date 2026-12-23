@@ -4,7 +4,7 @@ import { LEVELS } from 'design/components';
 export type Swatch = { name: string; tokens: string[] };
 
 // The same steps as `$steps` and `$level-steps` in core/styles/_color.scss.
-const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900] as const;
+const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 const LOOKS = ['ghost', 'secondary', 'tertiary', 'ink'] as const;
 
 const scale = (name: string): Swatch => {

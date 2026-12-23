@@ -1,10 +1,7 @@
 :root,
-.kicl--theme--light {
-  --kicl--components--list--separator-color: var(--kicl-color-grey-300);
-}
-
+.kicl--theme--light,
 .kicl--theme--dark {
-  --kicl--components--list--separator-color: var(--kicl-color-grey-700);
+  --kicl--components--list--separator-color: var(--kicl-separator-color);
 }
 
 .kicl--components--list {

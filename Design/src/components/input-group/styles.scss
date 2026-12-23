@@ -1,6 +1,6 @@
 :root {
-  --kicl--components--input-group--border-color: var(--kicl-color-black);
-  --kicl--components--input-group--border-radius: var(--kicl-gutter-narrow);
+  --kicl--components--input-group--border-color: var(--kicl-color-grey-700);
+  --kicl--components--input-group--border-radius: var(--kicl-border-radius-sm);
   --kicl--components--input-group--border-width: var(--kicl-size-1px);
   --kicl--components--input-group--disabled-opacity: var(
     --kicl-disabled-opacity
@@ -20,14 +20,6 @@
   --kicl--components--input-group--read-only-background-color: var(
     --kicl-body-background-color
   );
-}
-
-.kicl--theme--dark {
-  --kicl--components--input-group--border-color: var(--kicl-color-grey);
-}
-
-.kicl--theme--light {
-  --kicl--components--input-group--border-color: var(--kicl-color-black);
 }
 
 .kicl--components--input-group {

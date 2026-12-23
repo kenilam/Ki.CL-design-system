@@ -27,7 +27,7 @@ const StatusMessage: React.FunctionComponent = () => {
       justifyContent={justifyContent}
     >
       <Text
-        className={classNames('kicl-font-size-small', 'kicl-color-grey-700')}
+        className={classNames('kicl-font-size-small', 'kicl-color-neutral-64')}
         is='p'
       >
         {hasTitle ? null : <StatusIcon />}

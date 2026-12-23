@@ -49,9 +49,42 @@ $variable: (
   --kicl-font-weight-bolder: 700;
   --kicl-font-weight-boldest: 800;
   --kicl-font-weight-step: 100;
+  --kicl-letter-spacing-scale: 1;
   --kicl-letter-spacing: 0;
-  --kicl-letter-spacing-tight: -0.01em;
-  --kicl-letter-spacing-tighter: -0.02em;
+  --kicl-letter-spacing-tight: calc(-0.01em * var(--kicl-letter-spacing-scale));
+  --kicl-letter-spacing-tighter: calc(
+    -0.02em * var(--kicl-letter-spacing-scale)
+  );
+  --kicl-letter-spacing-smallest: calc(
+    0.02em * var(--kicl-letter-spacing-scale)
+  );
+  --kicl-letter-spacing-smaller: calc(
+    0.015em * var(--kicl-letter-spacing-scale)
+  );
+  --kicl-letter-spacing-small: calc(0.01em * var(--kicl-letter-spacing-scale));
+  --kicl-letter-spacing-moderate: calc(
+    -0.01em * var(--kicl-letter-spacing-scale)
+  );
+  --kicl-letter-spacing-medium: calc(
+    -0.015em * var(--kicl-letter-spacing-scale)
+  );
+  --kicl-letter-spacing-large: calc(-0.02em * var(--kicl-letter-spacing-scale));
+  --kicl-letter-spacing-larger: calc(
+    -0.03em * var(--kicl-letter-spacing-scale)
+  );
+  --kicl-letter-spacing-largest: calc(
+    -0.04em * var(--kicl-letter-spacing-scale)
+  );
+  --kicl-letter-spacing-headline: calc(
+    -0.04em * var(--kicl-letter-spacing-scale)
+  );
+  --kicl-letter-spacing-huge: calc(-0.04em * var(--kicl-letter-spacing-scale));
+  --kicl-letter-spacing-extreme: calc(
+    -0.04em * var(--kicl-letter-spacing-scale)
+  );
+  --kicl-label-font-family: var(--kicl-font-family-mono);
+  --kicl-label-letter-spacing: calc(0.08em * var(--kicl-letter-spacing-scale));
+  --kicl-label-text-transform: uppercase;
   --kicl-line-height-dense: 0.7;
   --kicl-line-height-narrowest: 0.8;
   --kicl-line-height-narrower: 1;
@@ -87,35 +120,57 @@ $variable: (
 }
 
 @include make-variable-class('font-size', 'extreme') {
+  letter-spacing: var(--kicl-letter-spacing-extreme);
   line-height: var(--kicl-line-height-narrower);
 }
 
 @include make-variable-class('font-size', 'headline') {
+  letter-spacing: var(--kicl-letter-spacing-headline);
   line-height: var(--kicl-line-height-narrow);
 }
 
 @include make-variable-class('font-size', 'huge') {
+  letter-spacing: var(--kicl-letter-spacing-huge);
   line-height: var(--kicl-line-height-narrower);
 }
 
 @include make-variable-class('font-size', 'largest') {
+  letter-spacing: var(--kicl-letter-spacing-largest);
   line-height: var(--kicl-line-height-narrower);
 }
 
 @include make-variable-class('font-size', 'larger') {
+  letter-spacing: var(--kicl-letter-spacing-larger);
   line-height: var(--kicl-line-height-narrow);
 }
 
 @include make-variable-class('font-size', 'large') {
+  letter-spacing: var(--kicl-letter-spacing-large);
   line-height: var(--kicl-line-height-narrow);
 }
 
 @include make-variable-class('font-size');
-@include make-variable-class('font-size', 'medium');
-@include make-variable-class('font-size', 'moderate');
-@include make-variable-class('font-size', 'small');
-@include make-variable-class('font-size', 'smaller');
-@include make-variable-class('font-size', 'smallest');
+
+@include make-variable-class('font-size', 'medium') {
+  letter-spacing: var(--kicl-letter-spacing-medium);
+}
+
+@include make-variable-class('font-size', 'moderate') {
+  letter-spacing: var(--kicl-letter-spacing-moderate);
+}
+
+@include make-variable-class('font-size', 'small') {
+  letter-spacing: var(--kicl-letter-spacing-small);
+}
+
+@include make-variable-class('font-size', 'smaller') {
+  letter-spacing: var(--kicl-letter-spacing-smaller);
+}
+
+@include make-variable-class('font-size', 'smallest') {
+  letter-spacing: var(--kicl-letter-spacing-smallest);
+}
+
 @include make-variable-class('font-style', 'italic');
 @include make-variable-class('font-style', 'oblique');
 @include make-variable-class('font-weight', 'lightest');

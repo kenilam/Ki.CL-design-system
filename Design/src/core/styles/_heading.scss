@@ -47,13 +47,17 @@
   @if $level == 1 {
     --kicl-heading-font-size: var(--kicl-font-size-large);
     --kicl-heading-font-weight: var(--kicl-font-weight-bolder);
+    --kicl-heading-letter-spacing: var(--kicl-letter-spacing-large);
   } @else if $level == 2 {
     --kicl-heading-font-size: var(--kicl-font-size-medium);
     --kicl-heading-font-weight: var(--kicl-font-weight-bolder);
+    --kicl-heading-letter-spacing: var(--kicl-letter-spacing-medium);
   } @else if $level == 3 {
     --kicl-heading-font-size: var(--kicl-font-size-moderate);
+    --kicl-heading-letter-spacing: var(--kicl-letter-spacing-moderate);
   } @else if $level == 5 or $level == 6 {
     --kicl-heading-font-size: var(--kicl-font-size-small);
+    --kicl-heading-letter-spacing: var(--kicl-letter-spacing-small);
   }
 
   @if $level == 6 {

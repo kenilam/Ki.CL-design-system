@@ -89,3 +89,21 @@
     }
   }
 }
+
+// Examples are written in English. Each run of text takes its direction from
+// its own letters, so its punctuation stays at its end on a right-to-left
+// page, and it stays on the side the page aligns text to.
+:where(.kicl--docs--specimen__stage) :where(*) {
+  unicode-bidi: plaintext;
+}
+
+// `text-align: start` would follow each run's own direction, so the side is
+// named. `match-parent` would do this, but Chrome doesn't have it.
+:where(.kicl--docs--specimen__stage):dir(rtl) {
+  text-align: right;
+}
+
+// Code is set left to right on every page, so it keeps its own side.
+:where(.kicl--docs--specimen__stage:dir(rtl)) :where(code, pre) {
+  text-align: left;
+}

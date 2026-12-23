@@ -2,15 +2,15 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Plugin } from 'vite';
 
-import { ICONS } from '../src/icons/masks/constants.ts';
+import { ICONS } from '../src/icons/variables.ts';
 
-const ID = 'virtual:icon-masks.css';
+const ID = 'virtual:icon-variables.css';
 const RESOLVED_ID = `\0${ID}`;
 
 /** A CSS mask can't use a React icon, so each one becomes an SVG in a variable. */
-const iconMasks = (): Plugin => {
+const iconVariables = (): Plugin => {
   return {
-    name: 'icon-masks',
+    name: 'icon-variables',
     resolveId(id) {
       return id === ID ? RESOLVED_ID : null;
     },
@@ -32,4 +32,4 @@ const iconMasks = (): Plugin => {
   };
 };
 
-export { iconMasks };
+export { iconVariables };

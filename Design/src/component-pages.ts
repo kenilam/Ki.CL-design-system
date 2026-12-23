@@ -578,7 +578,6 @@ export const PAGES = {
 
         return scripted(Preview, CONTROLS);
       }),
-      zoom: 'in',
     },
   },
   layout: {

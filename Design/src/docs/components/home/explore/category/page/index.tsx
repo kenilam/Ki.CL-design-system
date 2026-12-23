@@ -32,7 +32,7 @@ const SPECIMEN = 'kicl--docs--specimen';
 type Entry = {
   context: string;
   fills?: boolean;
-  zoom?: 'far-out' | 'in' | 'out';
+  zoom?: 'far-out' | 'out';
   Preview?: React.ElementType<{ playing: boolean }>;
 };
 

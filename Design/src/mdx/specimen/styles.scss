@@ -60,10 +60,6 @@
   }
 
   // An example larger or smaller than a cell is drawn at another size.
-  &--zoom-in &__stage > * {
-    zoom: 1.75;
-  }
-
   &--zoom-out &__stage > * {
     zoom: 0.7;
   }

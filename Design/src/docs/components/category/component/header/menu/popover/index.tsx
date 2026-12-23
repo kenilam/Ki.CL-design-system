@@ -1,5 +1,8 @@
 import React from 'react';
 
+// Libraries
+import classNames from 'classnames';
+
 // Icons
 import * as Tb from 'react-icons/tb';
 
@@ -17,6 +20,11 @@ import { useCopy } from 'design/locales/use-copy';
 // Partials
 import { Sidebar } from 'design/docs/components/sidebar';
 
+// Styles
+import './styles.scss';
+
+const CLASS_NAME = 'kicl--docs--components--menu';
+
 const MenuPopover: React.FunctionComponent = () => {
   const t = useCopy();
 
@@ -33,13 +41,13 @@ const MenuPopover: React.FunctionComponent = () => {
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        className='kicl-inline-size-xxl'
+        className={classNames(CLASS_NAME, 'kicl-inline-size-xxl')}
         offset='wide'
         placement='inline-start-start'
         style={
           {
             '--kicl--components--popover--fallbacks':
-              '--kicl--components--popover--block-end--start',
+              '--kicl--components--popover--block-end--start, --kicl--components--popover--block-end--start--fit',
             '--kicl--components--popover--fallback-offset':
               'var(--kicl-gutter-narrow)',
           } as React.CSSProperties

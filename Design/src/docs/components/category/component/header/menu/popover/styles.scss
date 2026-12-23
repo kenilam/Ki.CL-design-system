@@ -1,0 +1,4 @@
+// The page behind an open menu stays where it is, so only the menu scrolls.
+:root:has(.kicl--docs--components--menu:popover-open) {
+  overflow: hidden;
+}

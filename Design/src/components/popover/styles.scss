@@ -10,7 +10,7 @@ $leave: var(--kicl--components--popover--leave-duration) var(--kicl-ease-in);
 :root {
   --kicl--components--popover--ahead: var(--kicl-gutter-narrower);
   --kicl--components--popover--back: calc(var(--kicl-gutter-narrower) * -1);
-  --kicl--components--popover--border-radius: var(--kicl-size-half);
+  --kicl--components--popover--border-radius: var(--kicl-border-radius-sm);
   --kicl--components--popover--enter: 0 var(--kicl--components--popover--back);
   --kicl--components--popover--enter-duration: var(
     --kicl-transition-duration-faster

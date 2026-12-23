@@ -1,6 +1,6 @@
 :root {
   --kicl--components--checkbox--checked-color: var(--kicl-color-black);
-  --kicl--components--checkbox--color: var(--kicl-color-black);
+  --kicl--components--checkbox--color: var(--kicl-color-grey-700);
   --kicl--components--checkbox--margin-inline-start: 0;
   --kicl--components--checkbox--mark: none;
   --kicl--components--checkbox--size: calc(
@@ -10,12 +10,10 @@
 
 .kicl--theme--dark {
   --kicl--components--checkbox--checked-color: var(--kicl-color-white);
-  --kicl--components--checkbox--color: var(--kicl-color-grey);
 }
 
 .kicl--theme--light {
   --kicl--components--checkbox--checked-color: var(--kicl-color-black);
-  --kicl--components--checkbox--color: var(--kicl-color-black);
 }
 
 .kicl--components--checkbox {
@@ -23,11 +21,8 @@
 
   appearance: none;
   block-size: $size;
-
-  // The radius is the same share of the box as an input's radius is of its
-  // height.
   border: calc(#{$size} / 9) solid var(--kicl--components--checkbox--color);
-  border-radius: calc(#{$size} / 4.5);
+  border-radius: var(--kicl-border-radius-sm);
   inline-size: $size;
   margin-inline-start: var(--kicl--components--checkbox--margin-inline-start);
   vertical-align: middle;

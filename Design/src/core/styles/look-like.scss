@@ -17,3 +17,11 @@
     --kicl-heading-font-weight-variant: calc(var(--kicl-font-weight-step) * -1);
   }
 }
+
+.kicl-look-like-label {
+  color: var(--kicl-color-neutral-64);
+  font-family: var(--kicl-label-font-family);
+  font-size: var(--kicl-font-size-smallest);
+  letter-spacing: var(--kicl-label-letter-spacing);
+  text-transform: var(--kicl-label-text-transform);
+}

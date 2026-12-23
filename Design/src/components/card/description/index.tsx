@@ -18,7 +18,7 @@ const CardDescription = React.forwardRef<HTMLElement, CardDescriptionProps>(
         className={classNames(
           CLASS_NAME,
           'kicl-font-size-small',
-          'kicl-color-grey-700',
+          'kicl-color-neutral-64',
           className
         )}
         ref={ref as never}

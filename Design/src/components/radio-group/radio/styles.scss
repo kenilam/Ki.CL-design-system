@@ -1,16 +1,14 @@
 :root {
-  --kicl--components--radio-group--item--border-color: var(--kicl-color-black);
+  --kicl--components--radio-group--item--border-color: var(--kicl-color-grey-700);
   --kicl--components--radio-group--item--dot: var(--kicl-color-black);
   --kicl--components--radio-group--item--size: var(--kicl-size);
 }
 
 .kicl--theme--dark {
-  --kicl--components--radio-group--item--border-color: var(--kicl-color-grey);
   --kicl--components--radio-group--item--dot: var(--kicl-color-white);
 }
 
 .kicl--theme--light {
-  --kicl--components--radio-group--item--border-color: var(--kicl-color-black);
   --kicl--components--radio-group--item--dot: var(--kicl-color-black);
 }
 

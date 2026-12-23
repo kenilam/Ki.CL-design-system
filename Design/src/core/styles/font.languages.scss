@@ -2,7 +2,9 @@
   --kicl-font-family: 'Barlow', 'Noto Sans Arabic Variable', #{$base-font};
   --kicl-font-family-bold: 'Barlow', 'Noto Sans Arabic Variable', #{$base-font};
   --kicl-font-family-special: 'Barlow Semi Condensed', 'Noto Sans Arabic Variable', #{$base-font};
-  --kicl-font-family-mono: 'Sometype Mono Variable', 'Noto Sans Arabic Variable', ui-monospace, 'Menlo', monospace;
+  --kicl-font-family-mono:
+    'Sometype Mono Variable', 'Noto Sans Arabic Variable', ui-monospace,
+    'Menlo', monospace;
 }
 
 :root:lang(hi) {
@@ -36,13 +38,21 @@
 }
 
 :root:lang(ar),
+:root:lang(hi),
 :root:lang(ja),
 :root:lang(ko),
 :root:lang(zh-Hans),
 :root:lang(zh-Hant) {
-  --kicl-letter-spacing: 0;
-  --kicl-letter-spacing-tight: 0;
-  --kicl-letter-spacing-tighter: 0;
+  --kicl-label-font-family: var(--kicl-font-family);
+  --kicl-label-text-transform: none;
+  --kicl-letter-spacing-scale: 0;
+}
+
+:root:lang(ar),
+:root:lang(ja),
+:root:lang(ko),
+:root:lang(zh-Hans),
+:root:lang(zh-Hant) {
   --kicl-line-height-narrower: var(--kicl-line-height-narrow);
 }
 

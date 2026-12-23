@@ -2,10 +2,10 @@ $motion: var(--kicl--components--dialog--transition-duration)
   var(--kicl--components--dialog--transition-timing-function);
 
 :root {
-  --kicl--components--dialog--background-color: var(--kicl-color-white);
+  --kicl--components--dialog--background-color: var(--kicl-surface-color);
   --kicl--components--dialog--block-size: auto;
   --kicl--components--dialog--block-size--starting-style: auto;
-  --kicl--components--dialog--border-radius: var(--kicl-size);
+  --kicl--components--dialog--border-radius: var(--kicl-border-radius-md);
   --kicl--components--dialog--close-inset-inline-end: auto;
   --kicl--components--dialog--enter-duration: var(
     --kicl-transition-duration-fast
@@ -39,14 +39,14 @@ $motion: var(--kicl--components--dialog--transition-duration)
 }
 
 .kicl--theme--dark {
-  --kicl--components--dialog--background-color: var(--kicl-color-black);
+  --kicl--components--dialog--background-color: var(--kicl-surface-color);
   --kicl--components--dialog--backdrop--background-color: var(
     --kicl-color-black-pure
   );
 }
 
 .kicl--theme--light {
-  --kicl--components--dialog--background-color: var(--kicl-color-white);
+  --kicl--components--dialog--background-color: var(--kicl-surface-color);
   --kicl--components--dialog--backdrop--background-color: var(
     --kicl-color-white-pure
   );

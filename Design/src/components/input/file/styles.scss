@@ -20,7 +20,7 @@
   background-color: var(--kicl--components--input--file--background-color);
   border: var(--kicl-size-1px) dashed
     var(--kicl--components--input--file--border-color);
-  border-radius: var(--kicl-gutter-narrow);
+  border-radius: var(--kicl-border-radius-sm);
   cursor: pointer;
   inline-size: 100%;
   transition:

@@ -14,7 +14,7 @@ const SelectLabel: React.FunctionComponent<SelectLabelProps> = ({
     <legend
       {...rest}
       className={classNames(
-        'kicl-color-grey',
+        'kicl-color-neutral-64',
         'kicl-font-size-small',
         'kicl-padding-block-start-narrow',
         'kicl-padding-block-end-narrowest',

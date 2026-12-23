@@ -2,6 +2,6 @@
   $text: calc(var(--kicl-font-size-small) * var(--kicl-line-height-narrower));
   $edges: calc(2 * var(--kicl-gutter-narrow) + var(--kicl-size-1px));
 
-  border-block-end: var(--kicl-size-1px) solid var(--kicl-surface-border-color);
+  border-block-end: var(--kicl-size-1px) solid var(--kicl-separator-color);
   line-height: calc(#{$text} + #{$edges});
 }

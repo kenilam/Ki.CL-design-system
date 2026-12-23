@@ -6,7 +6,7 @@
   --kicl--components--color-picker--c: 0;
   --kicl--components--color-picker--h: 0;
   --kicl--components--color-picker--l: 0.5;
-  --kicl--components--color-picker--radius: var(--kicl-size);
+  --kicl--components--color-picker--radius: var(--kicl-border-radius-md);
   --kicl--components--color-picker--row: calc(
     var(#{$input}--thumb-box) + var(#{$input}--ring) * 2
   );

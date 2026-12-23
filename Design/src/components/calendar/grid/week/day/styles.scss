@@ -18,7 +18,7 @@
 
   &::before {
     background: var(--kicl--components--calendar--day--fill);
-    border-radius: var(--kicl-size-half);
+    border-radius: var(--kicl-border-radius-sm);
     content: '';
     inset: var(--kicl--components--calendar--day--inset);
     position: absolute;
@@ -52,7 +52,7 @@
   }
 
   &--range-start#{&}--range-end::before {
-    border-radius: var(--kicl-size-half);
+    border-radius: var(--kicl-border-radius-sm);
     inset: var(--kicl--components--calendar--day--inset);
   }
 }

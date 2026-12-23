@@ -29,7 +29,7 @@ const Weekday: React.FunctionComponent<Props> = ({ long }) => {
       abbr={long}
       className={classNames(
         `${CALENDAR}__weekday`,
-        'kicl-color-grey',
+        'kicl-color-neutral-64',
         'kicl-font-size-small',
         'kicl-font-weight',
         'kicl-text-align-center'

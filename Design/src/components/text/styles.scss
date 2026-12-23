@@ -12,7 +12,7 @@
 }
 
 :root {
-  --kicl--components--text--border-radius: var(--kicl-size-3px);
+  --kicl--components--text--border-radius: var(--kicl-border-radius-sm);
   --kicl--components--text--font-size: inherit;
   --kicl--components--text--transition-duration: var(
     --kicl-transition-duration

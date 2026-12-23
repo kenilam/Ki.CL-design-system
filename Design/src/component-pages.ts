@@ -514,14 +514,12 @@ export const PAGES = {
         return import('design/components/frame/docs/index.mdx');
       }),
       Preview: lazy(async () => {
-        const [{ Preview }, { CONTROLS }] = await Promise.all([
-          import('design/components/frame/docs/basic/preview'),
-          import('design/components/frame/docs/controls'),
-        ]);
+        const { Preview } =
+          await import('design/components/frame/docs/alone/preview');
 
-        return scripted(Preview, CONTROLS, { opens: true });
+        return scripted(Preview);
       }),
-      zoom: 'out',
+      fills: true,
     },
   },
   navigation: {

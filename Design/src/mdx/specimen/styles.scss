@@ -41,6 +41,16 @@
     place-items: center;
   }
 
+  // A frame fills its stage here as it fills the window on a page.
+  &--cell &__stage {
+    $frame: '--kicl--components--frame';
+
+    #{$frame}--gap: var(--kicl-gutter-narrow);
+    #{$frame}--top: var(#{$frame}--gap);
+    #{$frame}--block-size: calc(100cqb - var(#{$frame}--gap) * 2);
+    container-type: size;
+  }
+
   &--cell dialog {
     --kicl--components--dialog--min-block-size: auto;
 

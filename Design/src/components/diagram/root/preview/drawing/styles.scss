@@ -1,6 +1,14 @@
+// Coordinates count from the left in every language, and `text-anchor` follows
+// `direction`, so the drawing stays left to right. Each label still reads in
+// its own direction.
 .kicl--components--diagram-drawing {
   block-size: auto;
+  direction: ltr;
   font-family: var(--kicl-font-family);
   font-size: var(--kicl-font-size-small);
   letter-spacing: 0.02em;
+
+  text {
+    unicode-bidi: plaintext;
+  }
 }

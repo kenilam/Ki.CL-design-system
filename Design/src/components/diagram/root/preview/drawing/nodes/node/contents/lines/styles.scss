@@ -1,0 +1,16 @@
+// Sizes are in the drawing's units, so they scale with the boxes.
+.kicl--components--diagram-lines {
+  align-content: safe center;
+  hyphenate-limit-chars: 12 4 4;
+  line-height: 16px;
+  padding-inline: 4px;
+  white-space: normal;
+
+  > span {
+    unicode-bidi: plaintext;
+  }
+
+  > .kicl--components--diagram-title {
+    line-height: 18px;
+  }
+}

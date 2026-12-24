@@ -4,36 +4,48 @@ import React from 'react';
 import classNames from 'classnames';
 
 // Constants
-import { BASE } from 'design/components/diagram/constants';
+import { BASE, CYLINDER_EDGE } from 'design/components/diagram/constants';
 
 // Partials
 import { useNode } from 'design/components/diagram/root/preview/drawing/nodes/node/context';
 
 // Partials
 import { Line } from './line';
-import { titleYOf } from './title-y';
 
+// Styles
+import './styles.scss';
+
+/** HTML inside the drawing, because SVG text can't wrap in its box. */
 const Lines: React.FunctionComponent = () => {
-  const node = useNode();
+  const { h, lines, shape, title, w, x, y } = useNode();
+  const edge = shape === 'cylinder' ? CYLINDER_EDGE : 0;
 
   return (
-    <>
-      <text
+    <foreignObject height={h - edge} width={w} x={x} y={y + edge}>
+      <span
         className={classNames(
-          `${BASE}-title`,
-          'kicl-font-size',
-          'kicl-font-weight-bolder'
+          `${BASE}-lines`,
+          'kicl-block-size-full',
+          'kicl-display-grid',
+          'kicl-text-align-center',
+          'kicl-text-hyphenate',
+          'kicl-text-wrap-balance'
         )}
-        textAnchor='middle'
-        x={node.x + node.w / 2}
-        y={titleYOf(node)}
       >
-        {node.title}
-      </text>
-      {node.lines?.map((line) => {
-        return <Line key={line} line={line} />;
-      })}
-    </>
+        <span
+          className={classNames(
+            `${BASE}-title`,
+            'kicl-font-size',
+            'kicl-font-weight-bolder'
+          )}
+        >
+          {title}
+        </span>
+        {lines?.map((line) => {
+          return <Line key={line} line={line} />;
+        })}
+      </span>
+    </foreignObject>
   );
 };
 

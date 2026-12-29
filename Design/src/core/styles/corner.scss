@@ -1,0 +1,19 @@
+.kicl-corner-scoop {
+  @supports (corner-shape: scoop) {
+    border-start-end-radius: $corner-scoop;
+    corner-start-end-shape: scoop;
+  }
+
+  // corner-shape leaves a point where the scoop meets each edge. Drawing the
+  // whole outline rounds them. Not while focused, since Chrome's focus ring
+  // follows corner-shape and is a plain box around a border-shape.
+  @supports (border-shape: shape(from 0 0, hline to 1px, close)) {
+    &:not(:focus-visible) {
+      border-shape: corner-scoop-shape() border-box;
+
+      &:dir(rtl) {
+        border-shape: corner-scoop-shape($rtl: true) border-box;
+      }
+    }
+  }
+}

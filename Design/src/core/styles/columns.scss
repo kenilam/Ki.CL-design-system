@@ -30,6 +30,10 @@
     max-inline-size: min(100%, var(--kicl-columns-#{$span}));
   }
 
+  .kicl-min-inline-size-columns-#{$span} {
+    min-inline-size: min(100%, var(--kicl-columns-#{$span}));
+  }
+
   .kicl-min-block-size-columns-#{$span} {
     min-block-size: var(--kicl-columns-#{$span});
   }

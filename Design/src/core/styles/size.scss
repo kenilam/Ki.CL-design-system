@@ -1,3 +1,11 @@
+// An element's own radius, for `kicl-corner-scoop` to read. Not inherited, so a
+// child never takes its parent's.
+@property --kicl-corner-radius {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0;
+}
+
 :root {
   --kicl-size: #{$size};
   --kicl-size-hair: 0.2px;
@@ -45,8 +53,16 @@
   );
 }
 
-@each $step in ('none', 'xs', 'sm', 'md', 'lg', 'xl', 'xxl', 'max', 'full') {
-  @include make-variable-class('border-radius', $step);
+@each $step in ('xs', 'sm', 'md', 'lg', 'xl', 'xxl', 'max') {
+  @include make-variable-class('border-radius', $step) {
+    --kicl-corner-radius: var(--kicl-border-radius-#{$step});
+  }
+}
+
+@include make-variable-class('border-radius', 'none');
+
+@include make-variable-class('border-radius', 'full') {
+  corner-shape: round;
 }
 
 @include make-size-variable-class('inline-size', 'xxs', '2x');

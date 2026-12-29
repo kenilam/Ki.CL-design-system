@@ -21,6 +21,7 @@
   background-color: var(--kicl--components--switch--track);
   block-size: calc(var(--kicl--components--switch--unit) * 16);
   border-radius: 999px;
+  corner-shape: round;
   font-size: var(--kicl-font-size-small);
   inline-size: calc(var(--kicl--components--switch--unit) * 26);
   transition: background-color var(--kicl-transition-duration-fast)
@@ -38,6 +39,7 @@
     background-color: var(--kicl--components--switch--thumb);
     block-size: calc(var(--kicl--components--switch--unit) * 12);
     border-radius: 50%;
+    corner-shape: round;
     box-shadow: 0 var(--kicl-size-1px) var(--kicl-size-2px) #{$shadow-rgba};
     content: '';
     inline-size: calc(var(--kicl--components--switch--unit) * 12);

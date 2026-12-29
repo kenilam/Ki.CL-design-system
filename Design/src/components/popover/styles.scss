@@ -89,21 +89,24 @@ $leave: var(--kicl--components--popover--leave-duration) var(--kicl-ease-in);
 
   // Only `display` waits for the open state: the rest stays while the popover
   // fades out, when `display` is held at flex and a row would reflow it.
-  &:popover-open:has(> :only-child:not(table, input)) {
+  &:popover-open:has(> :only-child:not(table, input)),
+  &:popover-open:has(> .kicl--components--popover__actions) {
     display: flex;
   }
 
-  &:has(> :only-child:not(table, input)) {
+  &:has(> :only-child:not(table, input)),
+  &:has(> .kicl--components--popover__actions) {
     flex-direction: column;
     overflow: hidden;
     padding: 0;
 
-    > * {
+    > :not(.kicl--components--popover__actions) {
       @include scroll-fade;
 
       min-block-size: 0;
       overflow-y: auto;
       padding: var(--kicl--components--popover--padding);
+      scroll-padding-block: var(--kicl-scroll-fade-distance);
     }
   }
 }

@@ -1,5 +1,6 @@
 .kicl--components--notification__clear {
   border-radius: 50%;
+  corner-shape: round;
   grid-area: clear;
 
   &:is(:hover, :focus-visible) {

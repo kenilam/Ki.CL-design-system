@@ -43,6 +43,7 @@ const Page: React.FunctionComponent<Props> = ({ id }) => {
           <HyperLink
             aria-current={current === id ? 'location' : undefined}
             className={classNames(
+              'kicl-border-radius-full',
               'kicl-padding-narrower',
               'kicl-pointer-events-auto'
             )}

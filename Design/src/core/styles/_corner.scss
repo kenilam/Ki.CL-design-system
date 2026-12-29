@@ -1,0 +1,66 @@
+@use 'sass:math';
+
+// As deep as the element's own radius, or `--kicl-corner-scoop` if that's
+// deeper.
+$corner-scoop: max(var(--kicl-corner-radius), var(--kicl-corner-scoop, 0px));
+
+// The curve where the scoop meets an edge, as a share of the scoop.
+$-tip: 0.3;
+$-tip-radius: calc(#{$corner-scoop} * #{$-tip});
+
+// It leaves the edge `$-edge` from the corner, and joins the scoop at `$-far`
+// along one edge and `$-near` along the other.
+$-edge-share: math.sqrt(1 + 2 * $-tip);
+$-edge: calc(#{$corner-scoop} * #{$-edge-share});
+$-far: calc(#{$corner-scoop} * #{math.div($-edge-share, 1 + $-tip)});
+$-near: calc(#{$corner-scoop} * #{math.div($-tip, 1 + $-tip)});
+
+// The other corners, no larger than the scoop leaves room for, and where a
+// cubic curve's handles sit to follow a squircle.
+$-corner: min(var(--kicl-corner-radius), 50%, 100% - #{$-edge});
+$-handle: calc(#{$-corner} * 0.091);
+
+// A distance from the side the line starts, or from the side it ends.
+@function -from-start($distance, $rtl) {
+  @return if($rtl, calc(100% - #{$distance}), $distance);
+}
+
+@function -from-end($distance, $rtl) {
+  @return if($rtl, $distance, calc(100% - #{$distance}));
+}
+
+/**
+ * A squircle whose top corner, on the side the line ends, curves in, with the
+ * points where the scoop meets each edge rounded. A shape's directions are
+ * physical, so right to left draws its mirror image.
+ */
+@function corner-scoop-shape($rtl: false) {
+  $turn: if($rtl, ccw, cw);
+  $back: if($rtl, cw, ccw);
+  $start: if($rtl, 100%, 0);
+  $end: if($rtl, 0, 100%);
+  $corner-start: -from-start($-corner, $rtl);
+  $corner-end: -from-end($-corner, $rtl);
+  $handle-start: -from-start($-handle, $rtl);
+  $handle-end: -from-end($-handle, $rtl);
+  $bottom: calc(100% - #{$-corner});
+  $handle-bottom: calc(100% - #{$-handle});
+
+  // Interpolated, or Sass divides by it.
+  $and: #{'/'};
+  $lines: (
+    from $start $-corner,
+    curve to $corner-start 0 with $start $-handle $and $handle-start 0,
+    hline to -from-end($-edge, $rtl),
+    arc to -from-end($-far, $rtl) $-near of $-tip-radius $turn,
+    arc to -from-end($-near, $rtl) $-far of $corner-scoop $back,
+    arc to $end $-edge of $-tip-radius $turn,
+    vline to $bottom,
+    curve to $corner-end 100% with $end $handle-bottom $and $handle-end 100%,
+    hline to $corner-start,
+    curve to $start $bottom with $handle-start 100% $and $start $handle-bottom,
+    close
+  );
+
+  @return shape(#{$lines});
+}

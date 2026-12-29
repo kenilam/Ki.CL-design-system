@@ -58,6 +58,8 @@ import './pointer-events.scss';
 import './position.scss';
 import './print.scss';
 import './size.scss';
+// After size.scss, whose radius classes round the corner it scoops.
+import './corner.scss';
 import './stuck-line.scss';
 import './text-box.scss';
 import './visibility.scss';

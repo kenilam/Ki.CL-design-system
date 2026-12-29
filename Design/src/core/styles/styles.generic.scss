@@ -14,6 +14,14 @@
   padding: 0;
 }
 
+// Every rounded corner is a squircle. A circle sets `corner-shape: round`, or
+// takes `kicl-border-radius-full`.
+*,
+::before,
+::after {
+  corner-shape: squircle;
+}
+
 // The reset above takes away the bold the browser gives these.
 b,
 strong {

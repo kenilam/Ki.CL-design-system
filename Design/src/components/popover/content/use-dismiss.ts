@@ -79,6 +79,11 @@ const useDismiss = (nodeRef: React.RefObject<HTMLElement | null>) => {
         return;
       }
 
+      // A press on something in the panel that can't take focus, such as a radio's label, gives it to the nearest parent that can, which holds the panel.
+      if (next.contains(node)) {
+        return;
+      }
+
       node.hidePopover();
     };
 

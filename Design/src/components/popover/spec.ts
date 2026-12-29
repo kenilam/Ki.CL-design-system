@@ -67,6 +67,12 @@ export type PopoverContentProps = ComponentPropsWithoutRef<'section'> & {
 };
 
 /**
+ * A row under the panel's other child, which scrolls while the row stays in
+ * view. The page doesn't scroll while the panel is open.
+ */
+export type PopoverActionsProps = ComponentPropsWithoutRef<'div'>;
+
+/**
  * Text only, since the trigger reads it through `aria-describedby`. With
  * `aria-hidden` it only shows the trigger's own name, and describes nothing.
  */

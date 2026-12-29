@@ -1,0 +1,12 @@
+.kicl--components--popover__actions {
+  flex-shrink: 0;
+  padding: var(--kicl--components--popover--padding);
+  padding-block-start: 0;
+}
+
+// The panel is in the top layer, so a page scroll would carry it over the
+// sticky header its trigger goes under. The page holds still, as it does for a
+// select.
+:root:has(:popover-open > .kicl--components--popover__actions) {
+  overflow: hidden;
+}

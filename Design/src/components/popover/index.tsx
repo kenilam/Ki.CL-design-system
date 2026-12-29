@@ -4,6 +4,7 @@ import React from 'react';
 import type { PopoverProps } from './spec';
 
 // Partials
+import { PopoverActions } from './actions';
 import { PopoverContent } from './content';
 import { PopoverHint } from './hint';
 import { Provider } from './context';
@@ -31,6 +32,7 @@ const Popover: React.FC<PopoverProps> = ({
 Popover.displayName = 'Popover';
 
 export type {
+  PopoverActionsProps,
   PopoverContentProps,
   PopoverHintProps,
   PopoverPlacement,
@@ -39,4 +41,4 @@ export type {
   PopoverVariant,
 } from './spec';
 
-export { PopoverContent, PopoverHint, PopoverTrigger, Popover };
+export { PopoverActions, PopoverContent, PopoverHint, PopoverTrigger, Popover };

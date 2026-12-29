@@ -51,7 +51,6 @@ const Badge = React.forwardRef<HTMLElement, Props>(
                 variant === 'secondary' || variant === 'ghost',
             },
             'kicl-font-weight',
-            'kicl-line-height-narrow',
             className
           )}
           ref={ref as never}

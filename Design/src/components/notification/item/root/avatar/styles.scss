@@ -1,6 +1,7 @@
 .kicl--components--notification__avatar {
   background-color: color-mix(in srgb, currentcolor 12%, transparent);
   border-radius: 50%;
+  corner-shape: round;
   grid-area: avatar;
   place-items: center;
 }

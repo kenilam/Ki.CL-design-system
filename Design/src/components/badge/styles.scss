@@ -1,6 +1,7 @@
 :root {
   --kicl--components--badge--border-width: var(--kicl-size-1px);
   --kicl--components--badge--font-size: var(--kicl-font-size-small);
+  --kicl--components--badge--line-height: var(--kicl-line-height-narrow);
   --kicl--components--badge--margin-block-scale: 0;
 
   // Set here rather than as utility classes so a caller's utility class
@@ -19,6 +20,7 @@
   color: var(--kicl--components--badge--color);
   font-size: var(--kicl--components--badge--font-size);
   inline-size: fit-content;
+  line-height: var(--kicl--components--badge--line-height);
   margin-block: calc(
     var(--kicl--components--badge--margin-block-scale) *
     var(--kicl--components--badge--padding-block)
@@ -59,6 +61,7 @@
 
     aspect-ratio: 1;
     border-radius: 50%;
+    corner-shape: round;
   }
 
   &--variant--primary {

@@ -28,6 +28,7 @@ $leave: var(--kicl--components--select--leave-duration) var(--kicl-ease-in);
     var(--kicl--components--select--border-width)
   );
   color: var(--kicl--components--select--color, var(--kicl-body-color));
+  corner-shape: squircle;
   margin: 0;
   max-block-size: var(--kicl--components--select--content-max-block-size);
   opacity: 0;

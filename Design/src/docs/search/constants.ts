@@ -28,6 +28,7 @@ const PAGE_BY_PREFIX: Record<string, TokenPath | null> = {
   color: 'foundations/color',
   columns: 'foundations/size',
   contain: 'utilities/overflow',
+  corner: 'foundations/size',
   cursor: 'utilities/interaction',
   disabled: 'accessibility/contrast',
   display: 'utilities/display',

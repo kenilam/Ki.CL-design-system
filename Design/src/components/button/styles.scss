@@ -16,6 +16,7 @@
   @include level-tones('kicl--components--button');
 
   --kicl--components--badge--margin-block-scale: -1;
+  --kicl-corner-radius: var(--kicl--components--button--border-radius);
   --kicl-layout--inline-size: fit-content;
 
   border-radius: var(--kicl--components--button--border-radius);

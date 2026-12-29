@@ -1,0 +1,22 @@
+:root {
+  --kicl--components--count-badge--gap: var(--kicl-size-2px);
+  --kicl--components--count-badge--size: var(--kicl-size);
+}
+
+.kicl--components--count-badge {
+  $gap: var(--kicl--components--count-badge--gap);
+  $radius: calc(var(--kicl--components--count-badge--size) / 2);
+
+  --kicl-corner-scoop: calc(#{$radius} + #{$gap});
+
+  &__count {
+    inline-size: var(--kicl--components--count-badge--size);
+    inset-block-start: calc(#{$radius} * -1);
+    inset-inline-end: calc(#{$radius} * -1);
+
+    // Without corner-shape, a ring in the page's colour draws the scoop.
+    @supports not (corner-shape: scoop) {
+      outline: $gap solid var(--kicl-body-background-color);
+    }
+  }
+}

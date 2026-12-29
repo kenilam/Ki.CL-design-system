@@ -283,6 +283,18 @@ export const PAGES = {
         return scripted(Preview, CONTROLS);
       }),
     },
+    'count-badge': {
+      context: 'count_badge',
+      Content: lazy(() => {
+        return import('design/components/count-badge/docs/index.mdx');
+      }),
+      Preview: lazy(async () => {
+        const { Preview } =
+          await import('design/components/count-badge/docs/basic/preview');
+
+        return scripted(Preview);
+      }),
+    },
     list: {
       context: 'list',
       Content: lazy(() => {

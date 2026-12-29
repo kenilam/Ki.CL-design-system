@@ -152,6 +152,7 @@ import { Image, ImageProps } from './image';
 import { ZoomableImage, type ZoomableImageProps } from './image/zoomable';
 import { Input, type InputProps } from './input';
 import { CopyInput } from './input/copy';
+import { CountBadge, type CountBadgeProps } from './count-badge';
 import { EmailInput } from './input/email';
 import { FileInput } from './input/file';
 import { PasswordInput } from './input/password';
@@ -189,9 +190,11 @@ import {
 import { ScrollIndicator, type ScrollIndicatorProps } from './scroll-indicator';
 import {
   Popover,
+  PopoverActions,
   PopoverContent,
   PopoverHint,
   PopoverTrigger,
+  type PopoverActionsProps,
   type PopoverContentProps,
   type PopoverHintProps,
   type PopoverProps,
@@ -383,6 +386,8 @@ export {
   type ComboboxContentProps,
   type ComboboxProps,
   CopyInput,
+  CountBadge,
+  type CountBadgeProps,
   DatePicker,
   type DatePickerMode,
   type DatePickerProps,
@@ -473,6 +478,8 @@ export {
   type PageIndicatorProps,
   PasswordInput,
   Popover,
+  PopoverActions,
+  type PopoverActionsProps,
   PopoverContent,
   type PopoverContentProps,
   PopoverHint,

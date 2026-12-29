@@ -11,7 +11,6 @@ RUN corepack enable
 
 # Manifests first, so a dependency install is only redone when they change.
 COPY package.json yarn.lock .yarnrc.yml ./
-COPY .yarn/patches ./.yarn/patches
 COPY Design/package.json ./Design/
 COPY Server/package.json ./Server/
 

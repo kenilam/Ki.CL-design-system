@@ -17,6 +17,11 @@ import { appliedOf, extrasOf, withValue } from 'design/mdx/preview/values';
 type Props = React.PropsWithChildren<{
   controls?: ControlsSpec;
   /**
+   * A boolean control that's on by default, such as `in`. It turns off and on
+   * by itself until the reader changes a control.
+   */
+  plays?: string;
+  /**
    * Mounts the example again when a control changes, for a component that
    * only animates or reads a prop, such as `defaultValue`, as it first renders.
    */
@@ -28,7 +33,13 @@ type Props = React.PropsWithChildren<{
   span?: ColumnSpan;
 }>;
 
-const usePreview = ({ children, controls: spec = {}, replay, span }: Props) => {
+const usePreview = ({
+  children,
+  controls: spec = {},
+  plays,
+  replay,
+  span,
+}: Props) => {
   const presets = React.Children.toArray(children).filter(
     (child): child is React.ReactElement<PresetProps> => {
       return React.isValidElement(child) && child.type === Preset;
@@ -57,6 +68,7 @@ const usePreview = ({ children, controls: spec = {}, replay, span }: Props) => {
   const { literals, values: written } = valuesOf(tag, names);
 
   const [values, setValues] = useState<Values>(written);
+  const [playing, setPlaying] = useState(plays !== undefined);
 
   if (!preset) {
     return null;
@@ -77,9 +89,19 @@ const usePreview = ({ children, controls: spec = {}, replay, span }: Props) => {
   };
 
   const set = (name: string, value: Value) => {
+    setPlaying(false);
     setValues((current) => {
       return withValue(controls, current, name, value);
     });
+  };
+
+  const turn = () => {
+    if (plays) {
+      setValues({
+        ...values,
+        [plays]: values[plays] === false ? undefined : false,
+      });
+    }
   };
 
   const hasControls = names.length > 0 && tag !== null;
@@ -94,11 +116,13 @@ const usePreview = ({ children, controls: spec = {}, replay, span }: Props) => {
     literals,
     names,
     pick,
+    playing,
     preset,
     presets,
     replay,
     set,
     span,
+    turn,
     values,
   };
 };

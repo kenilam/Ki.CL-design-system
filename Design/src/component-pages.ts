@@ -289,10 +289,12 @@ export const PAGES = {
         return import('design/components/count-badge/docs/index.mdx');
       }),
       Preview: lazy(async () => {
-        const { Preview } =
-          await import('design/components/count-badge/docs/basic/preview');
+        const [{ Preview }, { CONTROLS }] = await Promise.all([
+          import('design/components/count-badge/docs/basic/preview'),
+          import('design/components/count-badge/docs/controls'),
+        ]);
 
-        return scripted(Preview);
+        return scripted(Preview, CONTROLS);
       }),
     },
     list: {

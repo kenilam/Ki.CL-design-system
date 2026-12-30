@@ -7,6 +7,7 @@
   $gap: var(--kicl--components--count-badge--gap);
   $radius: calc(var(--kicl--components--count-badge--size) / 2);
 
+  --kicl--components--animation--zoom-in--scale: 0.2;
   --kicl-corner-scoop: calc(#{$radius} + #{$gap});
   --kicl-corner-scoop-open: 0;
 

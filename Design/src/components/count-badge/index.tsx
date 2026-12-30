@@ -12,7 +12,6 @@ import { CLASS_NAME } from './constants';
 // Partials
 import { Count } from './count';
 import { styleOf } from './style-of';
-import { toDelays } from './to-delays';
 
 // Styles
 import './styles.scss';
@@ -23,10 +22,10 @@ const CountBadge: React.FunctionComponent<CountBadgeProps> = ({
   duration = 'fast',
   easing = 'ease-sharp-in-out',
   in: transitionIn = true,
+  property = 'zoom-in',
   ...props
 }) => {
   const visible = transitionIn && props.count !== 0;
-  const delays = toDelays({ delay, duration, visible });
 
   return (
     <div
@@ -36,17 +35,18 @@ const CountBadge: React.FunctionComponent<CountBadgeProps> = ({
         'kicl-display-inline-grid',
         'kicl-position-relative'
       )}
-      style={styleOf({ delay: delays.corner, duration, easing })}
+      style={styleOf({ delay, duration, easing })}
     >
       {React.cloneElement(children, {
         className: classNames(children.props.className, 'kicl-corner-scoop'),
       })}
       <Count
         {...props}
-        delay={delays.badge}
+        delay={delay}
         duration={duration}
         easing={easing}
         in={visible}
+        property={property}
       />
     </div>
   );

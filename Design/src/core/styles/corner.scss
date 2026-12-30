@@ -10,13 +10,15 @@
   $open: var(--kicl-corner-scoop-open);
   $radius: var(--kicl-corner-radius);
 
-  // From a squircle, `superellipse(2)`, to a scoop, `superellipse(-1)`.
+  // From a squircle, `superellipse(2)`, to a scoop, `superellipse(-1)`, in the
+  // first quarter. From there the scoop only grows, so it keeps its distance
+  // from something that grows inside it.
   @supports (corner-shape: scoop) {
     @container not style(--kicl-corner-scoop-open: 0) {
       border-start-end-radius: calc(
         #{$radius} + (#{$corner-scoop} - #{$radius}) * #{$open}
       );
-      corner-start-end-shape: superellipse(calc(2 - 3 * #{$open}));
+      corner-start-end-shape: superellipse(max(-1, 2 - 12 * #{$open}));
     }
   }
 

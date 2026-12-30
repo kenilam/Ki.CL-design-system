@@ -15,7 +15,7 @@ import type { CountBadgeProps } from 'design/components/count-badge/spec';
 // Constants
 import { CLASS_NAME } from 'design/components/count-badge/constants';
 
-type Props = Omit<CountBadgeProps, 'children' | 'delay'> & { delay: string };
+type Props = Omit<CountBadgeProps, 'children'>;
 
 const Count: React.FunctionComponent<Props> = ({
   count,

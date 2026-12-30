@@ -1,18 +1,36 @@
+// How far the scoop is open, from 0 to 1. The parent sets it, since a container
+// query reads it from there.
+@property --kicl-corner-scoop-open {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
 .kicl-corner-scoop {
+  $open: var(--kicl-corner-scoop-open);
+  $radius: var(--kicl-corner-radius);
+
+  // From a squircle, `superellipse(2)`, to a scoop, `superellipse(-1)`.
   @supports (corner-shape: scoop) {
-    border-start-end-radius: $corner-scoop;
-    corner-start-end-shape: scoop;
+    @container not style(--kicl-corner-scoop-open: 0) {
+      border-start-end-radius: calc(
+        #{$radius} + (#{$corner-scoop} - #{$radius}) * #{$open}
+      );
+      corner-start-end-shape: superellipse(calc(2 - 3 * #{$open}));
+    }
   }
 
   // corner-shape leaves a point where the scoop meets each edge. Drawing the
   // whole outline rounds them. Not while focused, since Chrome's focus ring
   // follows corner-shape and is a plain box around a border-shape.
   @supports (border-shape: shape(from 0 0, hline to 1px, close)) {
-    &:not(:focus-visible) {
-      border-shape: corner-scoop-shape() border-box;
+    @container style(--kicl-corner-scoop-open: 1) {
+      &:not(:focus-visible) {
+        border-shape: corner-scoop-shape() border-box;
 
-      &:dir(rtl) {
-        border-shape: corner-scoop-shape($rtl: true) border-box;
+        &:dir(rtl) {
+          border-shape: corner-scoop-shape($rtl: true) border-box;
+        }
       }
     }
   }

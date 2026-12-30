@@ -7,7 +7,29 @@
   $gap: var(--kicl--components--count-badge--gap);
   $radius: calc(var(--kicl--components--count-badge--size) / 2);
 
+  --kicl--components--animation--zoom-in--scale: 0.2;
   --kicl-corner-scoop: calc(#{$radius} + #{$gap});
+  --kicl-corner-scoop-open: 0;
+
+  // Here rather than on the wrapped element, where a second list would replace
+  // the element's own transitions.
+  transition: --kicl-corner-scoop-open
+    var(--kicl--components--count-badge--transition-duration)
+    var(--kicl--components--count-badge--transition-timing-function)
+    var(--kicl--components--count-badge--transition-delay);
+
+  &--in {
+    --kicl-corner-scoop-open: 1;
+
+    @starting-style {
+      --kicl-corner-scoop-open: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-delay: 0s;
+    transition-duration: 1ms;
+  }
 
   &__count {
     inline-size: var(--kicl--components--count-badge--size);

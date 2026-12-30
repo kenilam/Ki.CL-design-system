@@ -15,10 +15,10 @@ import { dressed } from './props-of';
 import { useFigure } from './use-figure';
 
 const Figure: React.FunctionComponent = () => {
-  const { dark, key, preset, props, setElement, span } = useFigure();
+  const { dark, key, preset, props, ref, setElement, span } = useFigure();
 
   return (
-    <Specimen caption={preset.props.name}>
+    <Specimen caption={preset.props.name} ref={ref}>
       {/* A spanned stage stretches the example, so a field fills it as it would a form. */}
       <Layout
         alignContent='center'

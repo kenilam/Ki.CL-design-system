@@ -6,7 +6,7 @@ import classNames from 'classnames';
 // Styles
 import './styles.scss';
 
-type Props = React.ComponentPropsWithoutRef<'figure'> & {
+type Props = React.ComponentProps<'figure'> & {
   caption: React.ReactNode;
 };
 

@@ -1,7 +1,10 @@
 import { Preset as Basic } from './basic';
+import { CONTROLS } from './controls';
 
 <Text>
   <Copy id='count_badge_intro' />
 </Text>
 
-<Preview>{Basic}</Preview>
+<Preview controls={CONTROLS} plays='in'>
+  {Basic}
+</Preview>

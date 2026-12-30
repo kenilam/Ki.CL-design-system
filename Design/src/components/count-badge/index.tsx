@@ -3,56 +3,51 @@ import React from 'react';
 // Libraries
 import classNames from 'classnames';
 
-// Components
-import { Badge } from 'design/components';
-
-// Hooks
-import { useTranslation } from 'design/hooks';
-
 // Spec
 import type { CountBadgeProps } from './spec';
+
+// Constants
+import { CLASS_NAME } from './constants';
+
+// Partials
+import { Count } from './count';
+import { styleOf } from './style-of';
 
 // Styles
 import './styles.scss';
 
-const CLASS_NAME = 'kicl--components--count-badge';
-
 const CountBadge: React.FunctionComponent<CountBadgeProps> = ({
   children,
-  count,
+  delay,
+  duration = 'fast',
+  easing = 'ease-sharp-in-out',
+  in: transitionIn = true,
+  property = 'zoom-in',
+  ...props
 }) => {
-  const { i18n } = useTranslation();
+  const visible = transitionIn && props.count !== 0;
 
   return (
     <div
       className={classNames(
         CLASS_NAME,
+        { [`${CLASS_NAME}--in`]: visible },
         'kicl-display-inline-grid',
         'kicl-position-relative'
       )}
+      style={styleOf({ delay, duration, easing })}
     >
       {React.cloneElement(children, {
-        className: classNames(children.props.className, {
-          'kicl-corner-scoop': count,
-        }),
+        className: classNames(children.props.className, 'kicl-corner-scoop'),
       })}
-      {count ? (
-        <Badge
-          aria-hidden
-          className={classNames(
-            `${CLASS_NAME}__count`,
-            'kicl-aspect-ratio-square',
-            'kicl-border-radius-full',
-            'kicl-font-size-smallest',
-            'kicl-line-height-narrower',
-            'kicl-padding-none',
-            'kicl-pointer-events-none',
-            'kicl-position-absolute'
-          )}
-        >
-          {new Intl.NumberFormat(i18n.language).format(count)}
-        </Badge>
-      ) : null}
+      <Count
+        {...props}
+        delay={delay}
+        duration={duration}
+        easing={easing}
+        in={visible}
+        property={property}
+      />
     </div>
   );
 };

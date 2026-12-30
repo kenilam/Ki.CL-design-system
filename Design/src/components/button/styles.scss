@@ -5,8 +5,8 @@
     --kicl-transition-duration-fast
   );
   --kicl--components--button--transition-property:
-    border-color, border-block, border-inline, border-radius, box-shadow, color,
-    filter, font-size, opacity, padding;
+    border-color, border-block, border-inline, box-shadow, color, filter,
+    font-size, opacity, padding;
   --kicl--components--button--transition-timing-function: var(
     --kicl-ease-quint-in-out
   );

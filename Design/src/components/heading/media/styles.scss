@@ -1,10 +1,24 @@
 :root,
 .kicl--theme--light {
   --kicl--components--heading--blend: screen;
+  --kicl--components--heading--page-blend: darken;
 }
 
 .kicl--theme--dark {
   --kicl--components--heading--blend: multiply;
+  --kicl--components--heading--page-blend: lighten;
+}
+
+// The text's box is the page's colour, so blending it with the page hides the
+// box and keeps the letters. A wrapper that moves with the scroll is a layer of
+// its own, which the heading can't blend past, so it blends too.
+@media screen and (forced-colors: none) {
+  .kicl--components--heading--has-media,
+  :is(.kicl-scroll-leave-near, .kicl-scroll-leave-far):has(
+    .kicl--components--heading--has-media
+  ) {
+    mix-blend-mode: var(--kicl--components--heading--page-blend);
+  }
 }
 
 .kicl--components--heading {

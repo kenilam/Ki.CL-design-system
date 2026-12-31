@@ -14,8 +14,9 @@ type OwnProps<Is extends HeadingIs> = PropsWithChildren<{
   level?: Level;
   lookLike?: Exclude<HeadingIs, Is> | 'display';
   /**
-   * A canvas or video that shows only through the letters. The page behind
-   * the heading has to be the plain body colour.
+   * A canvas or video that shows only through the letters. What's behind the
+   * heading shows around them, and has to stay close to the body colour where
+   * they cross it, or they can't be read.
    */
   media?: ReactElement;
 }>;

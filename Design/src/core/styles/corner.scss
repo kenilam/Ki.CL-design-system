@@ -15,6 +15,9 @@
   // from something that grows inside it.
   @supports (corner-shape: scoop) {
     @container not style(--kicl-corner-scoop-open: 0) {
+      // Radii that don't fit together are all shrunk by the same share, the
+      // scoop's too, so the others are kept to what fits.
+      border-radius: $corner-rest;
       border-start-end-radius: calc(
         #{$radius} + (#{$corner-scoop} - #{$radius}) * #{$open}
       );

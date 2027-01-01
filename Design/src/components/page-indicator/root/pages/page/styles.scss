@@ -10,7 +10,10 @@
   // A dot is 9px wide. Its link takes clicks from the whole row, or most of
   // them would land between two dots and do nothing.
   a {
-    overflow: visible;
+    // The button's overflow utility is in a later layer, so a plain overflow here
+    // would lose to it.
+    --kicl-overflow-hidden: visible;
+
     position: relative;
 
     &::after {

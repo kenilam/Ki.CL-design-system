@@ -8,18 +8,20 @@
 
 .kicl-corner-scoop {
   $open: var(--kicl-corner-scoop-open);
-  $radius: var(--kicl-corner-radius);
 
-  // From a squircle, `superellipse(2)`, to a scoop, `superellipse(-1)`, in the
-  // first quarter. From there the scoop only grows, so it keeps its distance
-  // from something that grows inside it.
+  // The corner shrinks away as a squircle, `superellipse(2)`, and comes back as
+  // a scoop, `superellipse(-1)`. The two meet at a sixth of the way, where the
+  // corner is a straight cut, so a large radius is never drawn as a scoop.
+  // The scoop starts at a fifth of its size and only grows, so it keeps its
+  // distance from something that grows inside it.
   @supports (corner-shape: scoop) {
     @container not style(--kicl-corner-scoop-open: 0) {
       // Radii that don't fit together are all shrunk by the same share, the
       // scoop's too, so the others are kept to what fits.
       border-radius: $corner-rest;
-      border-start-end-radius: calc(
-        #{$radius} + (#{$corner-scoop} - #{$radius}) * #{$open}
+      border-start-end-radius: max(
+        #{$corner-scoop} * (0.2 + 0.8 * #{$open}),
+        #{$corner-rest} * (1 - 6 * #{$open})
       );
       corner-start-end-shape: superellipse(max(-1, 2 - 12 * #{$open}));
     }

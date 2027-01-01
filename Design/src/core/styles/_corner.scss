@@ -1,8 +1,13 @@
 @use 'sass:math';
 
-// As deep as the element's own radius, or `--kicl-corner-scoop` if that's
-// deeper.
-$corner-scoop: max(var(--kicl-corner-radius), var(--kicl-corner-scoop, 0px));
+// As deep as the element's own radius, up to `--kicl-size-half`, or
+// `--kicl-corner-scoop` if that's deeper. A browser shrinks a radius that's too
+// large for its element but not a shape, and one scoop as deep as a large
+// radius is most of a button.
+$corner-scoop: max(
+  min(var(--kicl-corner-radius), var(--kicl-size-half)),
+  var(--kicl-corner-scoop, 0px)
+);
 
 // The curve where the scoop meets an edge, as a share of the scoop.
 $-tip: 0.3;

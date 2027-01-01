@@ -6,6 +6,19 @@
   animation-range-start: calc((sibling-index() - 1.5) * var(#{$name}--page));
   animation-range-end: calc((sibling-index() - 0.5) * var(#{$name}--page));
   animation-timeline: scroll(root block);
+
+  // A dot is 9px wide. Its link takes clicks from the whole row, or most of
+  // them would land between two dots and do nothing.
+  a {
+    overflow: visible;
+    position: relative;
+
+    &::after {
+      content: '';
+      inset: calc(var(--kicl-size-half) * -1);
+      position: absolute;
+    }
+  }
 }
 
 @keyframes kicl--components--page-indicator--scroll {

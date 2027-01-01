@@ -34,7 +34,7 @@
   --kicl-size-19x: calc(var(--kicl-size) * 19);
   --kicl-size-20x: calc(var(--kicl-size) * 20);
   --kicl-size-full: 100%;
-  --kicl-border-radius: var(--kicl-size-half);
+  --kicl-border-radius: var(--kicl-size-2x);
   --kicl-border-radius-none: 0px;
   --kicl-border-radius-xs: calc(var(--kicl-border-radius) * 0.25);
   --kicl-border-radius-sm: calc(var(--kicl-border-radius) * 0.5);

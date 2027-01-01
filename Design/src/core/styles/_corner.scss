@@ -22,8 +22,8 @@ $-near: calc(#{$corner-scoop} * #{math.div($-tip, 1 + $-tip)});
 
 // The other corners, no larger than the scoop leaves room for, and where a
 // cubic curve's handles sit to follow a squircle.
-$-corner: min(var(--kicl-corner-radius), 50%, 100% - #{$-edge});
-$-handle: calc(#{$-corner} * 0.091);
+$corner-rest: min(var(--kicl-corner-radius), 50%, 100% - #{$-edge});
+$-handle: calc(#{$corner-rest} * 0.091);
 
 // A distance from the side the line starts, or from the side it ends.
 @function -from-start($distance, $rtl) {
@@ -44,17 +44,17 @@ $-handle: calc(#{$-corner} * 0.091);
   $back: if($rtl, cw, ccw);
   $start: if($rtl, 100%, 0);
   $end: if($rtl, 0, 100%);
-  $corner-start: -from-start($-corner, $rtl);
-  $corner-end: -from-end($-corner, $rtl);
+  $corner-start: -from-start($corner-rest, $rtl);
+  $corner-end: -from-end($corner-rest, $rtl);
   $handle-start: -from-start($-handle, $rtl);
   $handle-end: -from-end($-handle, $rtl);
-  $bottom: calc(100% - #{$-corner});
+  $bottom: calc(100% - #{$corner-rest});
   $handle-bottom: calc(100% - #{$-handle});
 
   // Interpolated, or Sass divides by it.
   $and: #{'/'};
   $lines: (
-    from $start $-corner,
+    from $start $corner-rest,
     curve to $corner-start 0 with $start $-handle $and $handle-start 0,
     hline to -from-end($-edge, $rtl),
     arc to -from-end($-far, $rtl) $-near of $-tip-radius $turn,

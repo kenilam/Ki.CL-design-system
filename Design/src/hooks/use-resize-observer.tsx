@@ -33,8 +33,12 @@ function useResizeObserver<Node extends HTMLElement>() {
       return;
     }
 
-    const resizeObserver = new ResizeObserver(() => {
-      const next = element.getBoundingClientRect();
+    const resizeObserver = new ResizeObserver(([{ borderBoxSize }]) => {
+      const [{ blockSize, inlineSize }] = borderBoxSize;
+
+      // The layout size. `getBoundingClientRect` includes transforms, so a canvas that mounts while it is scaled would
+      // keep the wrong size, as the observer doesn't fire when the transform ends.
+      const next = new DOMRect(0, 0, inlineSize, blockSize);
 
       setRect((previous) => {
         return isSameRect(previous, next) ? previous : next;
